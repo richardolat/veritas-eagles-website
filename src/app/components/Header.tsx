@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "./ui/button";
 import { Menu, X, Shield } from "lucide-react";
 import { useAuth } from "./AuthContext";
-import logo from "figma:asset/af7243a8bb118d19d6c09d9337453130706d26af.png";
+import logo from "/veritas_eagles_logo.svg";
 
 interface HeaderProps {
   currentPage: string;

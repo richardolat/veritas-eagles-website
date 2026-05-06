@@ -1,9 +1,9 @@
-import headlineImage from "figma:asset/da7a9a3067c86cda438e8dc7ca393d95b47fd55a.png";
-import grassrootsImage from "figma:asset/d06f434ba01e10d063b3a9a36e79371b8a805c66.png";
-import ncuImage1 from "figma:asset/a301af15913ccfa406506bfc788d03ebfe507f68.png";
-import ncuImage2 from "figma:asset/9828da99cba13e085547d7f6a17351765b920c29.png";
-import ncuImage3 from "figma:asset/d83ac3f55313e38004fd5f14e71c1995de9de7bc.png";
-import ncuImage4 from "figma:asset/5e7a21e899059749638f17400b7afbe3e157a76c.png";
+import headlineImage from "/veritas_eagles_logo.svg";
+import grassrootsImage from "/veritas_eagles_logo.svg";
+import ncuImage1 from "/veritas_eagles_logo.svg";
+import ncuImage2 from "/veritas_eagles_logo.svg";
+import ncuImage3 from "/veritas_eagles_logo.svg";
+import ncuImage4 from "/veritas_eagles_logo.svg";
 
 export const seedBlogPosts = () => {
   // Always update existing posts to ensure images are current

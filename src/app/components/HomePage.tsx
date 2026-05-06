@@ -15,7 +15,7 @@ import {
 import { ImageWithFallback } from "./figma/ImageWithFallback";
 import { motion, AnimatePresence } from "motion/react";
 import { useState, useEffect } from "react";
-import officeImage from "figma:asset/b57a1e38ad2d4dd094be457bee6d0b11e4807178.png";
+import officeImage from "/veritas_eagles_logo.svg";
 
 interface HomePageProps {
   onNavigate: (page: string) => void;

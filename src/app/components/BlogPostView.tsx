@@ -5,8 +5,8 @@ import { Input } from "./ui/input";
 import { Card, CardContent } from "./ui/card";
 import { XIcon } from "./ui/x-icon";
 import { WhatsAppIcon } from "./ui/whatsapp-icon";
-import headlineImage from "figma:asset/da7a9a3067c86cda438e8dc7ca393d95b47fd55a.png";
-import grassrootsImage from "figma:asset/d06f434ba01e10d063b3a9a36e79371b8a805c66.png";
+import headlineImage from "/veritas_eagles_logo.svg";
+import grassrootsImage from "/veritas_eagles_logo.svg";
 
 interface BlogPost {
   id: string;

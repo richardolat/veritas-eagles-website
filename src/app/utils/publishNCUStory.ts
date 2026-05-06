@@ -1,5 +1,5 @@
-import ncuImage1 from "figma:asset/9828da99cba13e085547d7f6a17351765b920c29.png";
-import ncuImage2 from "figma:asset/5e7a21e899059749638f17400b7afbe3e157a76c.png";
+import ncuImage1 from "/veritas_eagles_logo.svg";
+import ncuImage2 from "/veritas_eagles_logo.svg";
 
 export function publishNCUStory() {
   const newPost = {

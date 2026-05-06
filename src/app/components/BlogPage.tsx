@@ -7,11 +7,11 @@ import { XIcon } from "./ui/x-icon";
 import { BlogPostView } from "./BlogPostView";
 import { seedBlogPosts } from "../utils/seedBlogPosts";
 import { projectId, publicAnonKey } from '../utils/supabase/info';
-import vecsLogo from "figma:asset/a1de3397e82396940f78129a039f8b549fb4076e.png";
-import nafaTeamImage from "figma:asset/81ab22cceb9bb75d08f3074fbf7977fb8c23fbc6.png";
-import nafaAwardImage from "figma:asset/8be2b27fd4a0d22508b1d913c273b65586b3cc9c.png";
-import headlineImage from "figma:asset/da7a9a3067c86cda438e8dc7ca393d95b47fd55a.png";
-import grassrootsImage from "figma:asset/d06f434ba01e10d063b3a9a36e79371b8a805c66.png";
+import vecsLogo from "/veritas_eagles_logo.svg";
+import nafaTeamImage from "/veritas_eagles_logo.svg";
+import nafaAwardImage from "/veritas_eagles_logo.svg";
+import headlineImage from "/veritas_eagles_logo.svg";
+import grassrootsImage from "/veritas_eagles_logo.svg";
 
 interface BlogPost {
   id: string;

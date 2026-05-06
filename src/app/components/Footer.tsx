@@ -1,6 +1,6 @@
 import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook } from "lucide-react";
 import { XIcon } from "./ui/x-icon";
-import logo from "figma:asset/a554bf6d297c29ae773d9d6ecbd67856c86b83c8.png";
+import logo from "/veritas_eagles_logo.svg";
 
 interface FooterProps {
   onNavigate: (page: string) => void;

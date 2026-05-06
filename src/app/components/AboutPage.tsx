@@ -2,9 +2,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { CheckCircle2, Target, Eye, Award, FileText, ExternalLink } from "lucide-react";
 import { useState } from "react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "./ui/dialog";
-import leaderPhoto from "figma:asset/35ba2aa65735c88c3171fd36f5a7c05fde2d0caa.png";
-import coLeaderPhoto from "figma:asset/d06f434ba01e10d063b3a9a36e79371b8a805c66.png";
-import cacCertificate from "figma:asset/a1fed4fdb3f163a2af81ea865569bcae9478723c.png";
+import leaderPhoto from "/veritas_eagles_logo.svg";
+import coLeaderPhoto from "/veritas_eagles_logo.svg";
+import cacCertificate from "/veritas_eagles_logo.svg";
 
 export function AboutPage() {
   const [showCertificate, setShowCertificate] = useState(false);
