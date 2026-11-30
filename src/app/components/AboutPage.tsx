@@ -86,7 +86,7 @@ export function AboutPage() {
               </h2>
               <div className="w-10 h-[2px] bg-[#C99A2E] mb-8" />
               <p className="text-[#4A5568] leading-relaxed mb-5">
-                <strong className="text-[#0D1B2A]">Veritas-Eagles Communication and Services Ltd</strong> is a fast rising PR and Strategic Communication firm committed to shaping public perception, growing brand visibility, and driving high-level engagement for clients across Nigeria.
+                <strong className="text-[#0D1B2A]">Veritas-Eagles Communications and Services Ltd</strong> is a fast rising PR and Strategic Communication firm committed to shaping public perception, growing brand visibility, and driving high-level engagement for clients across Nigeria.
               </p>
               <p className="text-[#4A5568] leading-relaxed mb-5">
                 We deliver communication solutions backed by research, creativity, data, and media intelligence.
@@ -528,11 +528,11 @@ export function AboutPage() {
               <div>
                 <h3 className="text-xl text-[#0B2A4A] font-bold mb-4">Registered with the CAC</h3>
                 <p className="text-[#4A5568] leading-relaxed mb-6">
-                  Veritas-Eagles Communication and Services Ltd is officially registered with the Corporate Affairs Commission (CAC) of Nigeria.
+                  Veritas-Eagles Communications and Services Ltd is officially registered with the Corporate Affairs Commission (CAC) of Nigeria.
                 </p>
                 <div className="space-y-4 mb-8">
                   {[
-                    ["Company Name", "Veritas-Eagles Communication and Services Ltd"],
+                    ["Company Name", "Veritas-Eagles Communications and Services Ltd"],
                     ["RC Number", "8083874"],
                     ["Tax ID", "32481332-0001"],
                     ["Incorporated", "20th November, 2024"],

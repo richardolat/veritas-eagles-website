@@ -75,7 +75,7 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
             >
               <img
                 src={logo}
-                alt="Veritas-Eagles Communication & Services Ltd"
+                alt="Veritas-Eagles Communications and Services Ltd"
                 className="h-28 md:h-40 lg:h-52 w-auto object-contain"
               />
               <div className="hidden md:block pl-4 border-l-2 border-[#0B2A4A]/20">

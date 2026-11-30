@@ -150,7 +150,7 @@ export default function App() {
 
   useEffect(() => {
     const pageTitles: Record<string, string> = {
-      home: "Veritas-Eagles Communication & Services Ltd | Fast Rising PR Firm Nigeria",
+      home: "Veritas-Eagles Communications and Services Ltd | Fast Rising PR Firm Nigeria",
       about: "About Us - Veritas-Eagles Communication | Richard Olatunde - Lead Strategist",
       services: "Our Services - Veritas-Eagles Communication | PR & Strategic Communications",
       work: "Our Work & Case Studies - Veritas-Eagles Communication",

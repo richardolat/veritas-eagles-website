@@ -158,7 +158,7 @@ export function Footer({ onNavigate }: FooterProps) {
 
         {/* Bottom bar */}
         <div className="border-t border-[#0B2A4A] pt-6 flex flex-col sm:flex-row justify-between items-center gap-3 text-xs text-[#3D5A73]">
-          <p>© {new Date().getFullYear()} Veritas-Eagles Communication & Services Ltd. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Veritas-Eagles Communications and Services Ltd. All rights reserved.</p>
           <p>Strategic PR &amp; Communications · Lagos, Nigeria</p>
         </div>
       </div>

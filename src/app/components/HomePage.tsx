@@ -146,14 +146,13 @@ export function HomePage({ onNavigate }: HomePageProps) {
         <style>{`@keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}`}</style>
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-8 py-32 md:py-40">
           <div style={{ animation: "heroFadeUp 0.9s ease-out 0.3s both" }}>
-            <p className="text-[#C99A2E] text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold tracking-wide uppercase mb-4 leading-tight drop-shadow-lg">
-              Veritas-Eagles Communication & Services Ltd
-            </p>
-
-            <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-6 max-w-4xl">
-              Driving Visibility,{" "}
-              <span className="text-[#C99A2E] italic">Building Trust</span>
+            <h1 className="text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1] mb-5 max-w-5xl drop-shadow-lg">
+              Veritas-Eagles Communications and Services Ltd
             </h1>
+
+            <p className="text-[#C99A2E] text-lg sm:text-xl md:text-2xl lg:text-3xl font-semibold tracking-wide mb-6">
+              Driving Visibility, <span className="italic">Building Trust</span>
+            </p>
 
             <p className="text-[#C0CDD8] text-base md:text-lg lg:text-xl max-w-2xl mb-10 leading-relaxed font-light">
               Nigeria's strategic communications partner for institutions, corporate clients, and leaders. We shape narratives, manage reputations, and deliver measurable results.
@@ -204,7 +203,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </h2>
               <div className="w-12 h-[2px] bg-[#C99A2E] mb-8" />
               <p className="text-[#4A5568] leading-relaxed mb-5">
-                <strong className="text-[#0D1B2A]">Veritas-Eagles Communication and Services Ltd</strong> is a fast rising PR and Strategic Communication firm committed to shaping public perception, growing brand visibility, and driving high-level engagement for clients across Nigeria.
+                <strong className="text-[#0D1B2A]">Veritas-Eagles Communications and Services Ltd</strong> is a fast rising PR and Strategic Communication firm committed to shaping public perception, growing brand visibility, and driving high-level engagement for clients across Nigeria.
               </p>
               <p className="text-[#4A5568] leading-relaxed mb-5">
                 We deliver communication solutions backed by research, creativity, data, and media intelligence.

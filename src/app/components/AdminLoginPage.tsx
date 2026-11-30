@@ -85,7 +85,7 @@ export function AdminLoginPage({ onNavigate }: { onNavigate: (page: string) => v
             <img src={logoImg} alt="Veritas-Eagles Logo" className="w-full h-full object-cover" />
           </div>
           <h1 className="text-2xl font-bold text-white mb-1 tracking-wide">Admin Portal</h1>
-          <p className="text-[#82CCDD] text-sm">Veritas-Eagles Communication & Services Ltd</p>
+          <p className="text-[#82CCDD] text-sm">Veritas-Eagles Communications and Services Ltd</p>
         </div>
 
         {/* ── Offline warning banner ────────────────────────────── */}

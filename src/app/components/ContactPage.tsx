@@ -185,7 +185,7 @@ ${formData.message}
               <div className="bg-white border border-[#EDE9E0] p-6">
                 <h3 className="text-[#0B2A4A] font-bold text-sm mb-4">Company Details</h3>
                 <div className="space-y-1.5 text-sm text-[#4A5568]">
-                  <p><span className="text-[#0B2A4A] font-semibold">Name:</span> Veritas-Eagles Communication & Services Ltd</p>
+                  <p><span className="text-[#0B2A4A] font-semibold">Name:</span> Veritas-Eagles Communications and Services Ltd</p>
                   <p><span className="text-[#0B2A4A] font-semibold">RC Number:</span> 8083874</p>
                   <p><span className="text-[#0B2A4A] font-semibold">Tax ID:</span> TIN 32481332-0001</p>
                 </div>
