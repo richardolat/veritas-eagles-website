@@ -1,16 +1,40 @@
-import headlineImage from "/veritas_eagles_logo.svg";
-import grassrootsImage from "/veritas_eagles_logo.svg";
-import ncuImage1 from "/veritas_eagles_logo.svg";
-import ncuImage2 from "/veritas_eagles_logo.svg";
-import ncuImage3 from "/veritas_eagles_logo.svg";
-import ncuImage4 from "/veritas_eagles_logo.svg";
+// Real imported images for blog post authors
+import richardPhoto from "../../imports/official_pix.jpeg";
+import arinolaPhoto from "../../imports/Arin_pix.jpeg";
+
+// NCU story images
+import ncuImage1 from "../../imports/NCU_1.jpeg";
+import ncuImage2 from "../../imports/NCU_2.jpeg";
+import ncuImage3 from "../../imports/NCU_3.jpeg";
+import ncuImage4 from "../../imports/NCU_4.jpeg";
+
+// Unsplash cover images — proper editorial stock photography
+const HEADLINE_IMAGE =
+  "https://images.unsplash.com/photo-1571346746462-d4e51c41072f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxuZXdzcm9vbSUyMHByZXNzJTIwYnJpZWZpbmclMjBtZWRpYSUyMGpvdXJuYWxpc20lMjBOaWdlcmlhfGVufDF8fHx8MTc4NTIwNDg0OHww&ixlib=rb-4.1.0&q=80&w=1080";
+
+const GRASSROOTS_IMAGE =
+  "https://images.unsplash.com/photo-1633116937591-f312921e99b9?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxBZnJpY2FuJTIwcG9saXRpY2FsJTIwY2FtcGFpZ24lMjByYWxseSUyMGNyb3dkJTIwTmlnZXJpYXxlbnwxfHx8fDE3ODUyMDQ4NTN8MA&ixlib=rb-4.1.0&q=80&w=1080";
+
+// These seeded post IDs always get their imageUrl/images refreshed (never preserved from stale cache)
+const SYSTEM_POST_IDS = new Set([
+  "post-ncu-matriculation",
+  "post-headline-historic",
+  "post-grassroots-loyalists",
+]);
+
+function isRealImage(url?: string): boolean {
+  if (!url) return false;
+  if (url.startsWith("data:")) return true;
+  if (url.startsWith("https://")) return true;
+  if (url.startsWith("/assets/")) return true;
+  if (url.startsWith("blob:")) return true;
+  return false;
+}
 
 export const seedBlogPosts = () => {
-  // Always update existing posts to ensure images are current
   const existingPostsStr = localStorage.getItem("blogPosts");
-  let existingPosts = existingPostsStr ? JSON.parse(existingPostsStr) : [];
-  
-  // Define all initial posts with proper images
+  let existingPosts: any[] = existingPostsStr ? JSON.parse(existingPostsStr) : [];
+
   const initialPosts = [
     {
       id: "post-ncu-matriculation",
@@ -47,7 +71,7 @@ He also reiterated the institution's zero-tolerance policy for examination malpr
 
 The event also highlighted NCU's growing collaboration with industry stakeholders, including First Bank Plc, Keystone Bank, Wema Bank, American Cola Soft Drinks Company, and the Lagos Chamber of Commerce and Industry, reflecting efforts to bridge the gap between academia and industry.
 
-A representative of JAMB, Alhaji Abdurahim Ahmed, emphasised the importance of compliance with the Central Admission Processing System (CAPS), noting that all admissions must follow due regulatory procedures.
+A representative of JAMB, Alhaji Abdurahim Ahmed, emphasised the importance of compliance with the Central Admissions Processing System (CAPS), noting that all admissions must follow due regulatory procedures.
 
 Also speaking, the President of the Lagos Chamber of Commerce and Industry, Leye Kupoluyi, encouraged students to embrace continuous learning and position themselves for global opportunities.
 
@@ -57,12 +81,13 @@ With its strategic location along the Lagos-Ibadan Expressway and its focus on e
 
 Admissions into New City University are currently ongoing. Prospective candidates are encouraged to apply.`,
       category: "Updates",
-      excerpt: "New City University (NCU), Aiyetoro, Ogun State, has matriculated its pioneer students, positioning itself as a new entrant into Nigeria's higher education space with a focus on high-demand, globally relevant courses.",
+      excerpt:
+        "New City University (NCU), Aiyetoro, Ogun State, has matriculated its pioneer students, positioning itself as a new entrant into Nigeria's higher education space with a focus on high-demand, globally relevant courses.",
       imageUrl: ncuImage1,
       images: [ncuImage1, ncuImage2, ncuImage3, ncuImage4],
       author: "Veritas-Eagles Communications",
       createdAt: "2025-03-21T09:00:00.000Z",
-      status: "published"
+      status: "published",
     },
     {
       id: "post-headline-historic",
@@ -86,13 +111,14 @@ In situations like this, the role of Public Relations is not cosmetic. It is inf
 The most valuable experts in these moments are not those reacting to shock. They are the ones explaining the chaos. They ensure the right information lands in the right hands before misinformation hardens into belief.
 
 As someone who understands both newsroom pressure and PR anxiety, I know this much. When history is being written in real time, your voice must do more than fill airtime. It must steady the ground. Because headlines trend, but historic moments endure.`,
-      category: "Updates",
-      excerpt: "When a story moves from headline to historic, it stops being about optics, it becomes about legacy. A deep dive into the role of PR during Nigeria's defining moments.",
-      imageUrl: headlineImage,
-      images: [headlineImage],
+      category: "PR Insights",
+      excerpt:
+        "When a story moves from headline to historic, it stops being about optics, it becomes about legacy. A deep dive into the role of PR during Nigeria's defining moments.",
+      imageUrl: HEADLINE_IMAGE,
+      images: [HEADLINE_IMAGE, richardPhoto],
       author: "Richard Olatunde",
       createdAt: "2025-03-02T10:00:00.000Z",
-      status: "published"
+      status: "published",
     },
     {
       id: "post-grassroots-loyalists",
@@ -122,28 +148,45 @@ Where many politicians get it wrong and one of the biggest mistakes I've observe
 The Real Strategy most ignore but can be balanced. Grassroots followers win you visibility, loyalists secure your continuity. You need both but you must never confuse their roles because one gives volume while the other gives stability. In politics, stability always outlives noise.
 
 I would wrap this up with this thought. If your strategy is built only on grassroots excitement you are building on shifting sand. If your influence is anchored in loyalists alone you risk becoming disconnected from the people. The real power lies in understanding the difference and communicating to both with intention because in this terrain those who win are not always the loudest, they are the ones who understand where real loyalty lives.`,
-      category: "Updates",
-      excerpt: "Not all supporters are the same. Understanding the difference between grassroots energy and loyalist stability is crucial for political success in Nigeria.",
-      imageUrl: grassrootsImage,
-      images: [grassrootsImage],
-      author: "Arinola Olumogba-Ajanaku",
+      category: "Political Communications",
+      excerpt:
+        "Not all supporters are the same. Understanding the difference between grassroots energy and loyalist stability is crucial for political success in Nigeria.",
+      imageUrl: GRASSROOTS_IMAGE,
+      images: [GRASSROOTS_IMAGE, arinolaPhoto],
+      author: "Arinola Olumogba",
       createdAt: "2025-03-01T14:00:00.000Z",
-      status: "published"
-    }
+      status: "published",
+    },
   ];
 
-  // Update or add each post
-  initialPosts.forEach(newPost => {
+  initialPosts.forEach((newPost) => {
     const existingIndex = existingPosts.findIndex((p: any) => p.id === newPost.id);
+
     if (existingIndex >= 0) {
-      // Update existing post to ensure images are current
-      existingPosts[existingIndex] = { ...existingPosts[existingIndex], ...newPost };
+      const existing = existingPosts[existingIndex];
+      // System posts always get their canonical images refreshed
+      const isSystemPost = SYSTEM_POST_IDS.has(newPost.id);
+      const keepImages =
+        !isSystemPost &&
+        isRealImage(existing.imageUrl) &&
+        existing.imageUrl !== newPost.imageUrl;
+
+      existingPosts[existingIndex] = {
+        ...existing,
+        title: newPost.title,
+        content: newPost.content,
+        category: newPost.category,
+        excerpt: newPost.excerpt,
+        author: newPost.author,
+        createdAt: newPost.createdAt,
+        status: newPost.status,
+        imageUrl: keepImages ? existing.imageUrl : newPost.imageUrl,
+        images: keepImages ? existing.images : newPost.images,
+      };
     } else {
-      // Add new post
       existingPosts.push(newPost);
     }
   });
 
-  // Save updated posts
   localStorage.setItem("blogPosts", JSON.stringify(existingPosts));
 };

@@ -1,12 +1,18 @@
 import { useState, useEffect } from "react";
-import { Calendar, User, Heart, MessageCircle, Share2, ArrowLeft, Send, Linkedin, Facebook, Mail } from "lucide-react";
+import { Calendar, User, Heart, MessageCircle, Share2, ArrowLeft, Send, Linkedin, Facebook, Mail, Link2, Check } from "lucide-react";
 import { Button } from "./ui/button";
 import { Input } from "./ui/input";
 import { Card, CardContent } from "./ui/card";
 import { XIcon } from "./ui/x-icon";
 import { WhatsAppIcon } from "./ui/whatsapp-icon";
-import headlineImage from "/veritas_eagles_logo.svg";
-import grassrootsImage from "/veritas_eagles_logo.svg";
+import { projectId, publicAnonKey } from '../utils/supabase/info';
+import richardPhoto from "../../imports/official_pix.jpeg";
+import arinolaPhoto from "../../imports/Arin_pix.jpeg";
+import vecsLogo from "../../imports/veritas_logo_p.jpeg";
+
+// Fallback images for posts with no cover photo
+const headlineImage = richardPhoto;
+const grassrootsImage = arinolaPhoto;
 
 interface BlogPost {
   id: string;
@@ -41,28 +47,40 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
   const [hasLiked, setHasLiked] = useState(false);
   const [comments, setComments] = useState<Comment[]>([]);
   const [commentText, setCommentText] = useState("");
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [isLogin, setIsLogin] = useState(true);
-  const [currentUser, setCurrentUser] = useState<any>(null);
+  const [commenterName, setCommenterName] = useState("");
+  const [commenterEmail, setCommenterEmail] = useState("");
+  const [commentSubmitted, setCommentSubmitted] = useState(false);
   const [showShareMenu, setShowShareMenu] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   
-  // Auth form states
-  const [authName, setAuthName] = useState("");
-  const [authEmail, setAuthEmail] = useState("");
-  const [authPassword, setAuthPassword] = useState("");
-  const [authError, setAuthError] = useState("");
-
   useEffect(() => {
     loadPost();
     loadLikes();
     loadComments();
-    checkCurrentUser();
   }, [postId]);
 
-  const loadPost = () => {
-    const posts = JSON.parse(localStorage.getItem("blogPosts") || "[]");
-    const foundPost = posts.find((p: BlogPost) => p.id === postId);
-    setPost(foundPost || null);
+  const API = `https://${projectId}.supabase.co/functions/v1/make-server-fcf30b1c`;
+
+  const loadPost = async () => {
+    // 1. Try server first
+    try {
+      const res = await fetch(`${API}/blog/posts/${postId}`, {
+        headers: { Authorization: `Bearer ${publicAnonKey}` },
+        signal: AbortSignal.timeout(6000),
+      });
+      const data = await res.json();
+      if (data.success && data.post) {
+        setPost(data.post);
+        return;
+      }
+    } catch { /* fall through to localStorage */ }
+
+    // 2. Fallback: check both localStorage keys
+    const postsA: BlogPost[] = JSON.parse(localStorage.getItem("blogPosts") || "[]");
+    const postsB: BlogPost[] = JSON.parse(localStorage.getItem("blog_posts") || "[]");
+    const all = [...postsA, ...postsB];
+    const found = all.find((p: BlogPost) => p.id === postId);
+    setPost(found || null);
   };
 
   const loadLikes = () => {
@@ -80,15 +98,6 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
     const allComments = JSON.parse(localStorage.getItem("blogComments") || "[]");
     const postComments = allComments.filter((c: Comment) => c.postId === postId);
     setComments(postComments);
-  };
-
-  const checkCurrentUser = () => {
-    const userId = localStorage.getItem("currentUserId");
-    if (userId) {
-      const users = JSON.parse(localStorage.getItem("blogUsers") || "[]");
-      const user = users.find((u: any) => u.id === userId);
-      setCurrentUser(user || null);
-    }
   };
 
   const handleLike = () => {
@@ -114,152 +123,94 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
     setLikes(postLikes.count);
   };
 
-  const handleAuth = () => {
-    setAuthError("");
-    
-    if (isLogin) {
-      // Login
-      const users = JSON.parse(localStorage.getItem("blogUsers") || "[]");
-      const user = users.find((u: any) => u.email === authEmail && u.password === authPassword);
-      
-      if (user) {
-        localStorage.setItem("currentUserId", user.id);
-        setCurrentUser(user);
-        setShowAuthModal(false);
-        setAuthEmail("");
-        setAuthPassword("");
-      } else {
-        setAuthError("Invalid email or password");
-      }
-    } else {
-      // Register
-      if (!authName || !authEmail || !authPassword) {
-        setAuthError("All fields are required");
-        return;
-      }
-      
-      const users = JSON.parse(localStorage.getItem("blogUsers") || "[]");
-      const existingUser = users.find((u: any) => u.email === authEmail);
-      
-      if (existingUser) {
-        setAuthError("Email already registered");
-        return;
-      }
-      
-      const newUser = {
-        id: `user-${Date.now()}`,
-        name: authName,
-        email: authEmail,
-        password: authPassword,
-        createdAt: new Date().toISOString()
-      };
-      
-      users.push(newUser);
-      localStorage.setItem("blogUsers", JSON.stringify(users));
-      localStorage.setItem("currentUserId", newUser.id);
-      setCurrentUser(newUser);
-      setShowAuthModal(false);
-      setAuthName("");
-      setAuthEmail("");
-      setAuthPassword("");
-    }
-  };
-
   const handleComment = () => {
-    if (!currentUser) {
-      setShowAuthModal(true);
-      return;
-    }
-    
-    if (!commentText.trim()) return;
-    
+    if (!commenterName.trim() || !commentText.trim()) return;
+
     const newComment: Comment = {
       id: `comment-${Date.now()}`,
       postId,
-      userId: currentUser.id,
-      userName: currentUser.name,
-      userEmail: currentUser.email,
-      comment: commentText,
-      createdAt: new Date().toISOString()
+      userId: `guest-${Date.now()}`,
+      userName: commenterName.trim(),
+      userEmail: commenterEmail.trim(),
+      comment: commentText.trim(),
+      createdAt: new Date().toISOString(),
     };
-    
+
     const allComments = JSON.parse(localStorage.getItem("blogComments") || "[]");
     allComments.push(newComment);
     localStorage.setItem("blogComments", JSON.stringify(allComments));
-    
+
     setComments([...comments, newComment]);
     setCommentText("");
+    setCommenterName("");
+    setCommenterEmail("");
+    setCommentSubmitted(true);
+    setTimeout(() => setCommentSubmitted(false), 3000);
   };
 
-  const handleLogout = () => {
-    localStorage.removeItem("currentUserId");
-    setCurrentUser(null);
+  // Build the canonical shareable URL for this post.
+  // Uses hash-based routing so it works on any host (Figma Make preview,
+  // production, etc.) without server-side SPA rewrite rules.
+  const getShareUrl = () => {
+    return `${window.location.origin}${window.location.pathname}#blog/${postId}`;
   };
+
+  // Alias kept for clarity — both now return the same hash-based URL
+  const getDeepLinkUrl = () => getShareUrl();
 
   const sharePost = async () => {
-    const url = window.location.href;
-    
+    const url = getDeepLinkUrl();
     if (navigator.share) {
       try {
-        await navigator.share({
-          title: post?.title,
-          text: post?.excerpt,
-          url: url
-        });
+        await navigator.share({ title: post?.title, text: post?.excerpt, url });
       } catch (error) {
-        // If share fails (user cancels or permission denied), copy to clipboard instead
-        if (error instanceof Error && error.name !== 'AbortError') {
+        if (error instanceof Error && error.name !== "AbortError") {
           copyToClipboard(url);
         }
       }
     } else {
-      copyToClipboard(url);
+      setShowShareMenu(!showShareMenu);
     }
   };
 
   const copyToClipboard = (text: string) => {
-    if (navigator.clipboard) {
+    const write = () => {
       navigator.clipboard.writeText(text)
-        .then(() => {
-          alert("Link copied to clipboard!");
-        })
-        .catch(() => {
-          // Fallback if clipboard API fails
-          fallbackCopy(text);
-        });
-    } else {
-      fallbackCopy(text);
-    }
+        .then(() => { setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2500); })
+        .catch(() => fallbackCopy(text));
+    };
+    if (navigator.clipboard) { write(); } else { fallbackCopy(text); }
   };
 
   const fallbackCopy = (text: string) => {
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.style.position = "fixed";
-    textArea.style.left = "-999999px";
-    document.body.appendChild(textArea);
-    textArea.select();
-    try {
-      document.execCommand('copy');
-      alert("Link copied to clipboard!");
-    } catch (err) {
-      alert("Unable to copy link. Please copy manually: " + text);
-    }
-    document.body.removeChild(textArea);
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-999999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); setLinkCopied(true); setTimeout(() => setLinkCopied(false), 2500); } catch {}
+    document.body.removeChild(ta);
   };
 
   if (!post) {
     return (
-      <div className="min-h-screen bg-[#F5F7FA] flex items-center justify-center">
+      <div className="min-h-screen bg-[#F8F6F1] flex items-center justify-center">
         <p className="text-xl text-gray-600">Post not found</p>
       </div>
     );
   }
 
+  const shareUrl = getShareUrl();
+  const deepLink = getDeepLinkUrl();
+  const encodedUrl = encodeURIComponent(shareUrl);
+  const encodedTitle = encodeURIComponent(post?.title || "");
+  const encodedExcerpt = encodeURIComponent(post?.excerpt || "");
+
   return (
-    <div className="min-h-screen bg-[#F5F7FA]">
+    <div className="min-h-screen bg-[#F8F6F1]">
       {/* Hero Section */}
-      <div className="bg-gradient-to-br from-[#0A3D62] via-[#3C6382] to-[#0A3D62] text-white py-8">
+      <div className="bg-gradient-to-br from-[#0B2A4A] via-[#163D5B] to-[#0B2A4A] text-white py-8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           <Button
             onClick={onBack}
@@ -307,7 +258,7 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
           {/* Post Header */}
           <div className="p-8">
             <div className="flex items-center gap-4 text-sm text-gray-600 mb-4">
-              <span className="bg-[#0A3D62] text-white px-3 py-1 rounded-full text-xs font-semibold">
+              <span className="bg-[#0B2A4A] text-white px-3 py-1 rounded-full text-xs font-semibold">
                 {post.category}
               </span>
               <div className="flex items-center gap-1">
@@ -320,7 +271,7 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
               </div>
             </div>
 
-            <h1 className="text-4xl font-bold text-[#0A3D62] mb-6">{post.title}</h1>
+            <h1 className="text-4xl font-bold text-[#0B2A4A] mb-6">{post.title}</h1>
 
             {/* Engagement Bar */}
             <div className="flex items-center gap-6 py-4 border-y border-gray-200 mb-8">
@@ -337,13 +288,89 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
                 <MessageCircle className="h-5 w-5" />
                 <span className="font-medium">{comments.length}</span>
               </div>
-              <button
-                onClick={sharePost}
-                className="flex items-center gap-2 text-gray-600 hover:text-[#0A3D62] transition-colors ml-auto"
-              >
-                <Share2 className="h-5 w-5" />
-                <span className="font-medium">Share</span>
-              </button>
+
+              {/* Share button + dropdown */}
+              <div className="relative ml-auto">
+                <button
+                  onClick={() => setShowShareMenu(!showShareMenu)}
+                  className="flex items-center gap-2 text-gray-600 hover:text-[#0B2A4A] transition-colors"
+                >
+                  <Share2 className="h-5 w-5" />
+                  <span className="font-medium">Share</span>
+                </button>
+
+                {showShareMenu && (
+                  <div className="absolute right-0 top-10 z-50 w-64 md:w-72 max-w-[calc(100vw-2rem)] bg-white rounded-xl shadow-2xl border border-gray-100 p-4">
+                    <p className="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-3">Share this article</p>
+
+                    {/* Copy link */}
+                    <button
+                      onClick={() => { copyToClipboard(deepLink); }}
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors text-left mb-1"
+                    >
+                      {linkCopied ? <Check className="h-4 w-4 text-green-500" /> : <Link2 className="h-4 w-4 text-gray-500" />}
+                      <span className="text-sm font-medium text-gray-700">
+                        {linkCopied ? "Link copied!" : "Copy link"}
+                      </span>
+                    </button>
+
+                    <div className="h-px bg-gray-100 my-2" />
+
+                    {/* Twitter/X */}
+                    <a
+                      href={`https://x.com/intent/tweet?url=${encodedUrl}&text=${encodedTitle}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                      <XIcon className="h-4 w-4 text-gray-800" />
+                      <span className="text-sm font-medium text-gray-700">Share on X (Twitter)</span>
+                    </a>
+
+                    {/* LinkedIn */}
+                    <a
+                      href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                      <Linkedin className="h-4 w-4 text-[#0077B5]" />
+                      <span className="text-sm font-medium text-gray-700">Share on LinkedIn</span>
+                    </a>
+
+                    {/* Facebook */}
+                    <a
+                      href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                      <Facebook className="h-4 w-4 text-[#1877F2]" />
+                      <span className="text-sm font-medium text-gray-700">Share on Facebook</span>
+                    </a>
+
+                    {/* WhatsApp */}
+                    <a
+                      href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                      <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                      <span className="text-sm font-medium text-gray-700">Share on WhatsApp</span>
+                    </a>
+
+                    {/* Email */}
+                    <a
+                      href={`mailto:?subject=${encodedTitle}&body=${encodedExcerpt}%0A%0ARead more: ${encodedUrl}`}
+                      className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-gray-50 transition-colors"
+                    >
+                      <Mail className="h-4 w-4 text-gray-500" />
+                      <span className="text-sm font-medium text-gray-700">Share via Email</span>
+                    </a>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Post Content */}
@@ -439,10 +466,10 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
 
             {/* Social Sharing Section */}
             <div className="mt-8 pt-8 border-t border-gray-200">
-              <h3 className="text-lg font-semibold text-[#0A3D62] mb-4">Share this article</h3>
+              <h3 className="text-lg font-semibold text-[#0B2A4A] mb-4">Share this article</h3>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href={`https://wa.me/?text=${encodeURIComponent(post.title + ' - ' + 'https://veritaseagles.org/blogpost/' + postId)}`}
+                  href={`https://wa.me/?text=${encodeURIComponent(post.title + ' — Read here: ' + shareUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 bg-[#25D366] hover:bg-[#20BD5A] text-white rounded-lg transition-colors"
@@ -451,7 +478,7 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
                   <span className="font-medium">WhatsApp</span>
                 </a>
                 <a
-                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent('https://veritaseagles.org/blogpost/' + postId)}`}
+                  href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-colors"
@@ -460,7 +487,7 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
                   <span className="font-medium">X</span>
                 </a>
                 <a
-                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent('https://veritaseagles.org/blogpost/' + postId)}`}
+                  href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 bg-[#0077B5] hover:bg-[#006399] text-white rounded-lg transition-colors"
@@ -469,7 +496,7 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
                   <span className="font-medium">LinkedIn</span>
                 </a>
                 <a
-                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://veritaseagles.org/blogpost/' + postId)}`}
+                  href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-2 px-4 py-2 bg-[#1877F2] hover:bg-[#1566D6] text-white rounded-lg transition-colors"
@@ -478,18 +505,18 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
                   <span className="font-medium">Facebook</span>
                 </a>
                 <a
-                  href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent('Check out this article: https://veritaseagles.org/blogpost/' + postId)}`}
+                  href={`mailto:?subject=${encodeURIComponent(post.title)}&body=${encodeURIComponent('Check out this article: ' + shareUrl)}`}
                   className="flex items-center gap-2 px-4 py-2 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors"
                 >
                   <Mail className="h-5 w-5" />
                   <span className="font-medium">Email</span>
                 </a>
                 <button
-                  onClick={() => copyToClipboard('https://veritaseagles.org/blogpost/' + postId)}
-                  className="flex items-center gap-2 px-4 py-2 bg-[#0A3D62] hover:bg-[#3C6382] text-white rounded-lg transition-colors"
+                  onClick={() => copyToClipboard(shareUrl)}
+                  className="flex items-center gap-2 px-4 py-2 bg-[#0B2A4A] hover:bg-[#163D5B] text-white rounded-lg transition-colors"
                 >
-                  <Share2 className="h-5 w-5" />
-                  <span className="font-medium">Copy Link</span>
+                  {linkCopied ? <Check className="h-5 w-5" /> : <Share2 className="h-5 w-5" />}
+                  <span className="font-medium">{linkCopied ? 'Copied!' : 'Copy Link'}</span>
                 </button>
               </div>
             </div>
@@ -498,60 +525,86 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
 
         {/* Comments Section */}
         <div className="mt-12 bg-white rounded-lg shadow-lg p-8">
-          <h2 className="text-2xl font-bold text-[#0A3D62] mb-6">
+          <h2 className="text-2xl font-bold text-[#0B2A4A] mb-6">
             Comments ({comments.length})
           </h2>
 
-          {/* Current User Info */}
-          {currentUser && (
-            <div className="mb-6 p-4 bg-[#F5F7FA] rounded-lg flex items-center justify-between">
-              <div>
-                <p className="text-sm text-gray-600">Logged in as</p>
-                <p className="font-medium text-[#0A3D62]">{currentUser.name}</p>
-              </div>
-              <Button
-                onClick={handleLogout}
-                variant="outline"
-                size="sm"
-                className="text-red-600 border-red-600 hover:bg-red-50"
-              >
-                Logout
-              </Button>
-            </div>
-          )}
-
           {/* Comment Form */}
-          <div className="mb-8">
-            <div className="flex gap-2">
-              <Input
-                type="text"
-                placeholder={currentUser ? "Write a comment..." : "Login to comment..."}
-                value={commentText}
-                onChange={(e) => setCommentText(e.target.value)}
-                onKeyPress={(e) => e.key === "Enter" && handleComment()}
-                className="flex-1"
-                disabled={!currentUser}
-              />
-              <Button
-                onClick={handleComment}
-                disabled={!currentUser || !commentText.trim()}
-                className="bg-[#0A3D62] hover:bg-[#3C6382]"
-              >
-                <Send className="h-4 w-4" />
-              </Button>
-            </div>
-            {!currentUser && (
-              <p className="text-sm text-gray-600 mt-2">
-                Please{" "}
-                <button
-                  onClick={() => setShowAuthModal(true)}
-                  className="text-[#0A3D62] font-medium hover:underline"
+          <div className="mb-10">
+            <h3 className="text-lg font-semibold text-[#0B2A4A] mb-4">Leave a Comment</h3>
+            <div className="bg-[#F8F6F1] rounded-xl p-6 space-y-4">
+              {/* Name + Email row */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5" htmlFor="comment-name">
+                    Name <span className="text-red-500">*</span>
+                  </label>
+                  <Input
+                    id="comment-name"
+                    name="comment-name"
+                    type="text"
+                    placeholder="Your name"
+                    value={commenterName}
+                    onChange={(e) => setCommenterName(e.target.value)}
+                    className="bg-white"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5" htmlFor="comment-email">
+                    Email <span className="text-gray-400 font-normal">(optional)</span>
+                  </label>
+                  <Input
+                    id="comment-email"
+                    name="comment-email"
+                    type="email"
+                    placeholder="your@email.com"
+                    value={commenterEmail}
+                    onChange={(e) => setCommenterEmail(e.target.value)}
+                    className="bg-white"
+                  />
+                </div>
+              </div>
+
+              {/* Comment textarea */}
+              <div>
+                <label className="block text-xs font-semibold text-gray-500 uppercase tracking-wider mb-1.5" htmlFor="comment-text">
+                  Comment <span className="text-red-500">*</span>
+                </label>
+                <textarea
+                  id="comment-text"
+                  name="comment-text"
+                  rows={4}
+                  placeholder="Share your thoughts on this article…"
+                  value={commentText}
+                  onChange={(e) => setCommentText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) handleComment();
+                  }}
+                  className="w-full px-4 py-3 border border-gray-200 rounded-lg bg-white focus:ring-2 focus:ring-[#0B2A4A] focus:border-[#0B2A4A] outline-none transition-all resize-none text-sm leading-relaxed"
+                />
+              </div>
+
+              {/* Submit row */}
+              <div className="flex items-center justify-between">
+                <p className="text-xs text-gray-400">Ctrl + Enter to submit</p>
+                <Button
+                  onClick={handleComment}
+                  disabled={!commenterName.trim() || !commentText.trim()}
+                  className="bg-[#0B2A4A] hover:bg-[#163D5B] px-6"
                 >
-                  login or register
-                </button>{" "}
-                to leave a comment
-              </p>
-            )}
+                  <Send className="h-4 w-4 mr-2" />
+                  Post Comment
+                </Button>
+              </div>
+
+              {/* Success message */}
+              {commentSubmitted && (
+                <div className="flex items-center gap-2 text-green-700 bg-green-50 border border-green-200 rounded-lg px-4 py-3 text-sm font-medium">
+                  <Check className="h-4 w-4 shrink-0" />
+                  Thank you! Your comment has been posted.
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Comments List */}
@@ -564,12 +617,12 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
               comments.map((comment) => (
                 <div key={comment.id} className="border-b border-gray-200 pb-4">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-full bg-[#0A3D62] text-white flex items-center justify-center font-bold">
+                    <div className="w-10 h-10 rounded-full bg-[#0B2A4A] text-white flex items-center justify-center font-bold">
                       {comment.userName.charAt(0).toUpperCase()}
                     </div>
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
-                        <p className="font-medium text-[#0A3D62]">{comment.userName}</p>
+                        <p className="font-medium text-[#0B2A4A]">{comment.userName}</p>
                         <span className="text-xs text-gray-500">
                           {new Date(comment.createdAt).toLocaleDateString()}
                         </span>
@@ -583,95 +636,6 @@ export function BlogPostView({ postId, onBack }: BlogPostViewProps) {
           </div>
         </div>
       </div>
-
-      {/* Auth Modal */}
-      {showAuthModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-lg p-8 max-w-md w-full">
-            <h2 className="text-2xl font-bold text-[#0A3D62] mb-6">
-              {isLogin ? "Login" : "Register"}
-            </h2>
-
-            {authError && (
-              <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded text-red-600 text-sm">
-                {authError}
-              </div>
-            )}
-
-            <div className="space-y-4">
-              {!isLogin && (
-                <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Name
-                  </label>
-                  <Input
-                    type="text"
-                    value={authName}
-                    onChange={(e) => setAuthName(e.target.value)}
-                    placeholder="Enter your name"
-                  />
-                </div>
-              )}
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Email
-                </label>
-                <Input
-                  type="email"
-                  value={authEmail}
-                  onChange={(e) => setAuthEmail(e.target.value)}
-                  placeholder="Enter your email"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">
-                  Password
-                </label>
-                <Input
-                  type="password"
-                  value={authPassword}
-                  onChange={(e) => setAuthPassword(e.target.value)}
-                  placeholder="Enter your password"
-                />
-              </div>
-            </div>
-
-            <div className="mt-6 flex gap-3">
-              <Button
-                onClick={handleAuth}
-                className="flex-1 bg-[#0A3D62] hover:bg-[#3C6382]"
-              >
-                {isLogin ? "Login" : "Register"}
-              </Button>
-              <Button
-                onClick={() => {
-                  setShowAuthModal(false);
-                  setAuthError("");
-                }}
-                variant="outline"
-                className="flex-1"
-              >
-                Cancel
-              </Button>
-            </div>
-
-            <p className="text-center text-sm text-gray-600 mt-4">
-              {isLogin ? "Don't have an account?" : "Already have an account?"}{" "}
-              <button
-                onClick={() => {
-                  setIsLogin(!isLogin);
-                  setAuthError("");
-                }}
-                className="text-[#0A3D62] font-medium hover:underline"
-              >
-                {isLogin ? "Register" : "Login"}
-              </button>
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

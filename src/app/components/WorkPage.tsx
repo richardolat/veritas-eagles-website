@@ -1,231 +1,251 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Badge } from "./ui/badge";
-import { TrendingUp, Users, Megaphone, Target, Award, BarChart } from "lucide-react";
+import { CheckCircle2, Quote } from "lucide-react";
+
+const CASE_STUDIES = [
+  {
+    id: "nafa",
+    title: "Nigerian America Flag Football — Media & Brand Partnership",
+    client: "Nigerian America Flag Football (NAFA)",
+    category: "Sports PR & Digital Media",
+    duration: "Ongoing",
+    challenge:
+      "Establish media visibility, digital presence, and brand identity for an emerging sports organisation promoting American flag football across Nigeria — a sport with low existing awareness in the market.",
+    solution:
+      "Developed and executed a social media strategy, content calendar, community management programme, and press outreach campaign to grow audience engagement, raise brand awareness, and position NAFA as a credible sporting body.",
+    outcomes: [
+      "Active social media presence established across all key platforms with consistent content output",
+      "Press coverage of NAFA activities, tournaments, and milestones generated across sports and general media",
+      "Community engagement and follower base grown consistently through structured content programming",
+      "Brand recognition built within Nigeria's sports media landscape as an emerging association",
+      "Ongoing partnership continues to support organisational growth and media relations",
+    ],
+    services: ["Social Media Management", "Press Relations", "Digital Strategy", "Sports PR"],
+  },
+  {
+    id: "tech-market-entry",
+    title: "Technology Market Entry — HR & Payroll Software Repositioning",
+    client: "Indigenous Software Company (name withheld — NDA)",
+    category: "Market Strategy · Technology",
+    duration: "12-month engagement",
+    challenge:
+      "An indigenous HR, payroll, and accounting software firm with over 20 years of professional services history needed repositioning as a credible alternative to well-funded foreign software brands dominating the Nigerian enterprise market.",
+    solution:
+      "A 12-month integrated market strategy combining thought leadership, paid digital campaigns across LinkedIn, Google, and Meta, live demos and webinars, a structured referral programme, and a KPI framework to track and demonstrate commercial progress.",
+    outcomes: [
+      "Thought leadership and bylined articles placed in major Nigerian business publications to build category authority",
+      "Paid campaigns across LinkedIn, Google, and Meta deployed with cost-per-lead performance tracking",
+      "Monthly live demos and webinars with chamber of commerce participation established as a recurring pipeline activity",
+      "Referral and partner programme launched alongside WhatsApp and Slack community building for client retention",
+      "CSR activation via scholarships and SME support built credibility and goodwill in the business community",
+      "KPI framework deployed tracking leads, conversion rates, branded search volume, and customer retention metrics",
+    ],
+    services: ["Market Strategy", "Thought Leadership", "Digital Campaigns", "Community Building", "Brand Positioning"],
+  },
+  {
+    id: "infinite-impact",
+    title: '"Infinite Impact" — Corporate Brand Campaign',
+    client: "Facility Management Company (name withheld — NDA)",
+    category: "Corporate Brand Campaign",
+    duration: "90-day phased rollout",
+    challenge:
+      "A facility management firm offering soft services, technical maintenance, and FM administration needed to break through a crowded, loosely regulated sector and become the default first call for C-suite procurement teams in maritime, oil and gas, telecoms, and healthcare.",
+    solution:
+      'Created and executed the "Infinite Impact" campaign built around an infinity loop visual identity. A phased 90-day rollout combined TV scripting, billboards, radio and print across three cities, a campaign landing page, SEO, whitepapers, LinkedIn polls, conference sponsorship, guerrilla street installations, and a CSR youth training activation — each touchpoint targeted at decision-makers in the firm\'s priority sectors.',
+    outcomes: [
+      "TV scripts created and campaign deployed with billboards, radio, and print across three major cities simultaneously",
+      "Campaign landing page, SEO, whitepapers, and LinkedIn polls activated for inbound lead generation",
+      "Conference sponsorships and executive presentations secured in maritime, oil and gas, and healthcare verticals",
+      "Guerrilla installations and urban murals placed in high-traffic commercial and industrial areas",
+      "Youth maintenance training programme launched as CSR activation, anchoring the brand within communities",
+    ],
+    services: ["Brand Campaign", "Media Relations", "Digital Strategy", "Corporate Communications", "CSR Activation"],
+  },
+  {
+    id: "university-enrolment",
+    title: "Enrolment Campaign — New Private University",
+    client: "Newly Established Private University (name withheld — NDA)",
+    category: "Education Communications",
+    duration: "Ongoing multi-channel engagement",
+    challenge:
+      "A newly established private university needed a sustainable enrolment pipeline beyond its first cohort — with a mandate to communicate institutional credibility and course quality to prospective students, parents, and secondary school counsellors across six states.",
+    solution:
+      "A multi-channel enrolment communications strategy combining daily social content, radio partnerships across six states, education influencer outreach, earned media placement, and on-the-ground secondary school visits — with third-party validators deployed to build trust for a new institution.",
+    outcomes: [
+      "Content calendars deployed and managed across Facebook, Instagram, TikTok, and YouTube",
+      "Radio partnerships and courtesy visits coordinated across six states for regional audience penetration",
+      "Sponsored radio programmes, jingles, and TV features secured to build awareness in target geographies",
+      "Education bloggers and parenting influencers activated as trusted third-party validators for a new institution",
+      "Secondary school visits and career talks organised to directly engage prospective students and counsellors",
+      "Host community CSR programme launched to build local goodwill and institutional trust",
+    ],
+    services: ["Education PR", "Social Media Management", "Media Relations", "Influencer Outreach", "Radio Strategy"],
+  },
+  {
+    id: "lgps-training",
+    title: "Capacity Building — Local Government Press Secretaries",
+    client: "State Government — All LGA Chief Press Secretaries",
+    category: "Public Sector Training",
+    duration: "2-day intensive · 6-month follow-up",
+    challenge:
+      "Local council chief press secretaries lacked structured skills in modern crisis communication, AI-assisted monitoring, and translating government development data into stories that resonate with ordinary citizens — leaving councils vulnerable and messaging inconsistent.",
+    solution:
+      "Designed and delivered a two-day capacity-building programme covering crisis detection, counter-messaging, AI social listening tools, storytelling from policy data, and live crisis simulation — followed by six months of peer webinars and ongoing advisory consultation.",
+    outcomes: [
+      "Two-day programme delivered covering crisis detection, live simulation, and counter-narrative protocols for all LGA press secretaries",
+      "AI tools for social listening and sentiment tracking introduced and demonstrated across all participating councils",
+      "Participants trained to convert policy and infrastructure data into emotionally resonant, citizen-facing stories",
+      "Stakeholder engagement techniques across languages, faiths, and community structures included in curriculum",
+      "Six months of peer webinars, progress reviews, and ongoing consultation conducted post-programme",
+    ],
+    services: ["Communications Training", "Public Sector Advisory", "Crisis Preparedness", "AI-Assisted Monitoring"],
+  },
+  {
+    id: "radio-political-campaign",
+    title: "Radio-First Grassroots Re-election Campaign",
+    client: "Re-election Campaign (name withheld — NDA)",
+    category: "Political Communications",
+    duration: "Full campaign period",
+    challenge:
+      "A re-election campaign needed to reach everyday voters during their daily routines, in communities where radio remained the dominant information medium and local language carried far more credibility than national platform messaging.",
+    solution:
+      "Designed a radio-first political communications strategy — securing morning, midday, and evening slots in local languages across community and regional stations, recruiting trusted community figures as on-air presenters, and distributing weekly scripted briefing packs with verified achievement messaging and fact-checking protocols.",
+    outcomes: [
+      "Morning, midday, and evening local language radio slots secured and programmed consistently throughout the campaign",
+      "Trusted community voices recruited, trained, and deployed as on-air presenters for grassroots credibility",
+      "Weekly briefing packs containing verified achievements and prepared counter-FAQs distributed to all on-air voices",
+      "Senior officials placed on regional and community stations for authoritative, direct-to-voter messaging",
+      "Call-in formats with live fact-checking and counter-narrative protocols deployed to manage opposition messaging",
+      "Campaign reach measured through coverage volume, call-in volume, and post-broadcast message recall surveys",
+    ],
+    services: ["Political Communications", "Radio Strategy", "Grassroots Outreach", "Message Management"],
+  },
+];
 
 export function WorkPage() {
-  const caseStudies = [
-    {
-      title: "Government Media Campaign",
-      client: "State Government Institution",
-      category: "Public Relations",
-      icon: <Megaphone className="h-8 w-8" />,
-      challenge: "A state government institution needed to increase public awareness of new policy initiatives and improve perception among citizens.",
-      solution: "We developed a comprehensive media strategy including press conferences, media briefings, feature articles, and strategic media placements across traditional and digital platforms.",
-      results: [
-        { metric: "150%", description: "Increase in positive media coverage" },
-        { metric: "85%", description: "Favorable public sentiment" },
-        { metric: "20+", description: "National media features" }
-      ],
-      duration: "6 months",
-      services: ["Media Relations", "Content Development", "Digital Strategy"]
-    },
-    {
-      title: "Startup Brand Launch",
-      client: "Technology Startup",
-      category: "Digital Marketing",
-      icon: <TrendingUp className="h-8 w-8" />,
-      challenge: "A tech startup needed to establish market presence and generate investor interest for their innovative platform.",
-      solution: "Complete digital rollout including social media strategy, influencer partnerships, launch event, and targeted digital advertising campaigns.",
-      results: [
-        { metric: "100K+", description: "Social media reach in first month" },
-        { metric: "5K", description: "Pre-launch sign-ups" },
-        { metric: "3", description: "Investor meetings secured" }
-      ],
-      duration: "3 months",
-      services: ["Brand Launch", "Social Media", "Digital Campaigns"]
-    },
-    {
-      title: "Crisis Management Response",
-      client: "Corporate Organization",
-      category: "Crisis Communication",
-      icon: <Target className="h-8 w-8" />,
-      challenge: "A corporate client faced negative media coverage following an operational incident that threatened their reputation.",
-      solution: "Rapid 24-hour crisis response including stakeholder communication, media statements, social media management, and reputation restoration strategy.",
-      results: [
-        { metric: "24hrs", description: "Response and statement release time" },
-        { metric: "90%", description: "Negative coverage neutralized" },
-        { metric: "100%", description: "Stakeholder confidence maintained" }
-      ],
-      duration: "2 weeks intensive, 3 months follow-up",
-      services: ["Crisis Management", "Media Relations", "Reputation Restoration"]
-    },
-    {
-      title: "Political Campaign Communication",
-      client: "Political Campaign Organization",
-      category: "Political Communications",
-      icon: <Users className="h-8 w-8" />,
-      challenge: "A political campaign needed to improve candidate visibility, manage messaging, and engage voters across multiple channels.",
-      solution: "Comprehensive campaign communication strategy including messaging framework, media relations, digital campaigns, speechwriting, and constituency engagement.",
-      results: [
-        { metric: "200%", description: "Increase in media mentions" },
-        { metric: "50K+", description: "Social media engagement" },
-        { metric: "75%", description: "Message consistency score" }
-      ],
-      duration: "Campaign period (8 months)",
-      services: ["Political PR", "Digital Strategy", "Content Creation"]
-    },
-    {
-      title: "Corporate Rebranding Initiative",
-      client: "Established Business",
-      category: "Branding",
-      icon: <Award className="h-8 w-8" />,
-      challenge: "A long-established business needed to modernize their brand identity and reconnect with younger audiences while maintaining loyalty among existing customers.",
-      solution: "Brand audit, new visual identity development, messaging refresh, internal communication strategy, and phased public launch campaign.",
-      results: [
-        { metric: "65%", description: "Increase in brand awareness" },
-        { metric: "40%", description: "Growth in younger demographic engagement" },
-        { metric: "95%", description: "Existing customer retention" }
-      ],
-      duration: "9 months",
-      services: ["Brand Strategy", "Corporate Communications", "Digital Marketing"]
-    },
-    {
-      title: "Digital Transformation Project",
-      client: "Professional Services Firm",
-      category: "Digital Strategy",
-      icon: <BarChart className="h-8 w-8" />,
-      challenge: "A professional services firm had minimal digital presence and needed to establish thought leadership in their industry.",
-      solution: "Complete digital transformation including social media setup, content strategy, thought leadership content, SEO optimization, and analytics framework.",
-      results: [
-        { metric: "1000%", description: "Increase in website traffic" },
-        { metric: "15K", description: "LinkedIn followers gained" },
-        { metric: "50+", description: "Thought leadership articles published" }
-      ],
-      duration: "12 months",
-      services: ["Digital Strategy", "Content Marketing", "Social Media Management"]
-    }
-  ];
-
-  const metrics = [
-    { number: "50+", label: "Clients Served" },
-    { number: "100+", label: "Projects Delivered" },
-    { number: "95%", label: "Client Satisfaction" },
-    { number: "24/7", label: "Crisis Response" }
-  ];
-
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#0A3D62] to-[#3C6382] text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl lg:text-5xl mb-6">
+    <div className="bg-[#F8F6F1]">
+
+      {/* Hero */}
+      <section className="bg-[#0B2A4A] text-white py-24 relative overflow-hidden">
+        <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#C99A2E]" />
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.3em] uppercase mb-5">
+            Selected Work
+          </p>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 leading-tight max-w-2xl">
             Our Work
           </h1>
-          <p className="text-xl text-[#82CCDD] max-w-3xl">
-            Real results for real clients. See how we've helped organizations achieve their communication goals.
+          <p className="text-[#8FA3B8] text-lg max-w-2xl">
+            Strategic communications engagements across corporate brand, sports, education, public sector training, and political communications.
           </p>
         </div>
       </section>
 
-      {/* Metrics Section */}
-      <section className="py-12 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {metrics.map((metric, index) => (
-              <div key={index} className="text-center">
-                <div className="text-4xl lg:text-5xl text-[#0A3D62] mb-2">{metric.number}</div>
-                <div className="text-[#3C6382]">{metric.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      {/* Case studies */}
+      <section className="py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="space-y-10">
+            {CASE_STUDIES.map((cs) => (
+              <div key={cs.id} className="bg-white border border-[#EDE9E0]">
 
-      {/* Case Studies */}
-      <section className="py-16 bg-[#F5F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl mb-4 text-[#0A3D62]">Case Studies</h2>
-            <p className="text-lg text-[#0B1B2B] max-w-2xl mx-auto">
-              Detailed insights into our most impactful projects
-            </p>
-          </div>
-
-          <div className="space-y-8">
-            {caseStudies.map((study, index) => (
-              <Card key={index} className="bg-white hover:shadow-xl transition-shadow">
-                <CardContent className="p-8">
-                  <div className="grid md:grid-cols-4 gap-6">
-                    {/* Icon and Category */}
-                    <div className="md:col-span-1">
-                      <div className="h-16 w-16 bg-[#82CCDD] rounded-lg flex items-center justify-center text-[#0A3D62] mb-4">
-                        {study.icon}
-                      </div>
-                      <Badge className="bg-[#0A3D62] mb-2">{study.category}</Badge>
-                      <p className="text-sm text-[#3C6382]">{study.duration}</p>
+                {/* Case header */}
+                <div className="border-b border-[#EDE9E0] p-6 md:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+                  <div>
+                    <div className="flex flex-wrap items-center gap-3 mb-2">
+                      <span className="text-[10px] font-semibold tracking-[0.18em] uppercase text-[#C99A2E] border border-[#C99A2E]/40 px-2.5 py-1 rounded-sm">
+                        {cs.category}
+                      </span>
+                      <span className="text-[#5A6B7A] text-xs">{cs.duration}</span>
                     </div>
+                    <h2 className="text-xl md:text-2xl text-[#0B2A4A] font-bold leading-snug">{cs.title}</h2>
+                    <p className="text-[#5A6B7A] text-sm mt-1">{cs.client}</p>
+                  </div>
+                </div>
 
-                    {/* Content */}
-                    <div className="md:col-span-3 space-y-4">
-                      <div>
-                        <h3 className="text-2xl text-[#0A3D62] mb-1">{study.title}</h3>
-                        <p className="text-[#3C6382]">{study.client}</p>
-                      </div>
-
-                      <div>
-                        <h4 className="text-[#0A3D62] mb-2">The Challenge</h4>
-                        <p>{study.challenge}</p>
-                      </div>
-
-                      <div>
-                        <h4 className="text-[#0A3D62] mb-2">Our Solution</h4>
-                        <p>{study.solution}</p>
-                      </div>
-
-                      <div>
-                        <h4 className="text-[#0A3D62] mb-3">Results Achieved</h4>
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                          {study.results.map((result, i) => (
-                            <div key={i} className="bg-gradient-to-br from-[#0A3D62] to-[#3C6382] text-white p-4 rounded-lg">
-                              <div className="text-3xl text-[#82CCDD] mb-1">{result.metric}</div>
-                              <div className="text-sm">{result.description}</div>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div>
-                        <h4 className="text-[#0A3D62] mb-2">Services Provided</h4>
-                        <div className="flex flex-wrap gap-2">
-                          {study.services.map((service, i) => (
-                            <Badge key={i} variant="outline" className="border-[#82CCDD] text-[#0A3D62]">
-                              {service}
-                            </Badge>
-                          ))}
-                        </div>
-                      </div>
+                {/* Case body */}
+                <div className="p-6 md:p-8 grid md:grid-cols-5 gap-8 md:gap-10">
+                  <div className="md:col-span-3 space-y-6">
+                    <div>
+                      <p className="text-[#0B2A4A] font-bold text-xs uppercase tracking-wider mb-2">
+                        The Challenge
+                      </p>
+                      <p className="text-[#4A5568] leading-relaxed text-sm">{cs.challenge}</p>
+                    </div>
+                    <div>
+                      <p className="text-[#0B2A4A] font-bold text-xs uppercase tracking-wider mb-2">
+                        Our Approach
+                      </p>
+                      <p className="text-[#4A5568] leading-relaxed text-sm">{cs.solution}</p>
                     </div>
                   </div>
-                </CardContent>
-              </Card>
+
+                  {/* Results */}
+                  <div className="md:col-span-2">
+                    <p className="text-[#0B2A4A] font-bold text-xs uppercase tracking-wider mb-4">
+                      What Was Delivered
+                    </p>
+                    <ul className="space-y-2.5">
+                      {cs.outcomes.map((o) => (
+                        <li key={o} className="flex items-start gap-2.5">
+                          <CheckCircle2 className="h-4 w-4 text-[#C99A2E] mt-0.5 flex-shrink-0" />
+                          <span className="text-[#4A5568] text-sm leading-snug">{o}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {/* Tags */}
+                <div className="px-6 md:px-8 pb-6 flex flex-wrap gap-2">
+                  {cs.services.map((tag) => (
+                    <span
+                      key={tag}
+                      className="text-[#5A6B7A] text-[10px] border border-[#EDE9E0] px-3 py-1 rounded-sm uppercase tracking-wide"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
-        </div>
-      </section>
 
-      {/* Testimonial Callout */}
-      <section className="py-16 bg-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Card className="bg-gradient-to-br from-[#0A3D62] to-[#3C6382] text-white border-none">
-            <CardContent className="p-8 text-center">
-              <p className="text-xl lg:text-2xl italic mb-4">
-                "Veritas-Eagles transformed our media presence and helped us navigate a critical communication challenge with professionalism and speed. Their strategic approach and deep media relationships made all the difference."
-              </p>
-              <div className="border-t border-[#82CCDD] pt-4 mt-4">
-                <p className="text-[#82CCDD]">Senior Government Official</p>
-                <p className="text-sm">State Government Institution</p>
-              </div>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
-
-      {/* Note */}
-      <section className="py-12 bg-[#F5F7FA]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-[#0B1B2B]">
-            <em>Note: Some case studies have been anonymized to protect client confidentiality. Specific details and client names available upon request.</em>
+          <p className="text-center text-[#5A6B7A] text-sm italic mt-12">
+            Client names withheld under confidentiality and non-disclosure agreements. Detailed references available upon engagement.
           </p>
+        </div>
+      </section>
+
+      {/* What our work is built on */}
+      <section className="py-20 bg-[#0B2A4A]">
+        <div className="max-w-5xl mx-auto px-6 lg:px-8">
+          <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.3em] uppercase mb-4 text-center">
+            Our Approach
+          </p>
+          <h2 className="text-white font-bold text-2xl md:text-3xl text-center mb-12 leading-tight">
+            What Every Engagement Is Built On
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {[
+              {
+                title: "Research Before Execution",
+                body: "Every engagement begins with understanding the landscape — audience behaviour, competitor positioning, media dynamics, and the real perception gap to close.",
+              },
+              {
+                title: "Channels Matched to Audience",
+                body: "Whether radio in local languages, TV, LinkedIn, or guerrilla installations — we deploy the channel where the audience already is, not where it is convenient.",
+              },
+              {
+                title: "Measurement from the Start",
+                body: "KPI frameworks, message recall surveys, coverage tracking, and lead metrics are defined before work begins — so outcomes can be verified, not just claimed.",
+              },
+            ].map((item) => (
+              <div key={item.title} className="border border-[#C99A2E]/30 p-7">
+                <div className="w-6 h-[2px] bg-[#C99A2E] mb-4" />
+                <h3 className="text-white font-bold text-base mb-3">{item.title}</h3>
+                <p className="text-[#8FA3B8] text-sm leading-relaxed">{item.body}</p>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

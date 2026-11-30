@@ -87,8 +87,10 @@ export function AuthDebug() {
           
           <div className="space-y-4">
             <div>
-              <label className="block text-sm font-medium mb-1">Email</label>
+              <label className="block text-sm font-medium mb-1" htmlFor="debug-email">Email</label>
               <input
+                id="debug-email"
+                name="debug-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -97,8 +99,10 @@ export function AuthDebug() {
             </div>
             
             <div>
-              <label className="block text-sm font-medium mb-1">Password</label>
+              <label className="block text-sm font-medium mb-1" htmlFor="debug-password">Password</label>
               <input
+                id="debug-password"
+                name="debug-password"
                 type="password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -108,8 +112,10 @@ export function AuthDebug() {
             </div>
             
             <div>
-              <label className="block text-sm font-medium mb-1">Name</label>
+              <label className="block text-sm font-medium mb-1" htmlFor="debug-name">Name</label>
               <input
+                id="debug-name"
+                name="debug-name"
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}

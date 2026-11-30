@@ -1,23 +1,41 @@
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/card";
-import { Mail, Phone, MapPin, Linkedin, Instagram, Clock, Facebook, Send } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, Instagram, Clock, Facebook, Send, ArrowRight } from "lucide-react";
 import { XIcon } from "./ui/x-icon";
-import { Button } from "./ui/button";
-import { Input } from "./ui/input";
-import { Textarea } from "./ui/textarea";
-import { Label } from "./ui/label";
-import { toast } from "sonner@2.0.3";
+import { toast } from "sonner";
 
 export function ContactPage() {
   const [formData, setFormData] = useState({
     name: "",
     organization: "",
+    industry: "",
+    engagementType: "",
     email: "",
     phone: "",
-    message: ""
+    message: "",
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+
+  const industries = [
+    "Government / Public Sector",
+    "Corporate / Business",
+    "Political Campaign / Office",
+    "Non-Governmental Organisation",
+    "Sports / Entertainment",
+    "Startup / SME",
+    "Media / Publishing",
+    "Other",
+  ];
+
+  const engagementTypes = [
+    "Media & Public Relations",
+    "Digital & Social Media Management",
+    "Crisis & Reputation Management",
+    "Political Communications",
+    "Branding & Corporate Communication",
+    "Startup Advisory & Brand Launch",
+    "General Enquiry",
+  ];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,16 +46,18 @@ export function ContactPage() {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          "Accept": "application/json",
+          Accept: "application/json",
         },
         body: JSON.stringify({
           access_key: "a6d0ba5a-7075-4a86-ac0d-118ecaf85da8",
           from_name: formData.name,
           email: formData.email,
-          subject: `New Contact Form Submission from ${formData.name}`,
+          subject: `New Enquiry from ${formData.name} — ${formData.engagementType || "General"}`,
           message: `
 Name: ${formData.name}
 Organization: ${formData.organization}
+Industry: ${formData.industry}
+Engagement Type: ${formData.engagementType}
 Email: ${formData.email}
 Phone: ${formData.phone}
 
@@ -52,330 +72,324 @@ ${formData.message}
 
       if (result.success) {
         setSubmitted(true);
-        toast.success("Message sent successfully! We'll get back to you within 24 hours.");
-        
-        // Reset form after 5 seconds
+        toast.success("Message sent. We'll respond within 24 hours.");
         setTimeout(() => {
           setFormData({
-            name: "",
-            organization: "",
-            email: "",
-            phone: "",
-            message: ""
+            name: "", organization: "", industry: "", engagementType: "",
+            email: "", phone: "", message: "",
           });
           setSubmitted(false);
-        }, 5000);
+        }, 6000);
       } else {
-        toast.error("Failed to send message. Please try emailing us directly at leadstrategist@veritaseagles.org");
+        toast.error("Failed to send. Please email leadstrategist@veritaseagles.org directly.");
       }
     } catch (error) {
       console.error("Form submission error:", error);
-      toast.error("Failed to send message. Please try emailing us directly at leadstrategist@veritaseagles.org");
+      toast.error("Failed to send. Please email leadstrategist@veritaseagles.org directly.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value
-    });
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
+  ) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   return (
-    <div>
-      {/* Hero Section */}
-      <section className="bg-gradient-to-br from-[#0A3D62] to-[#3C6382] text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-4xl lg:text-5xl mb-6">
-            Get In Touch
+    <div className="bg-[#F8F6F1]">
+
+      {/* Hero */}
+      <section className="bg-[#0B2A4A] text-white py-24 relative overflow-hidden">
+        <div className="absolute left-0 top-0 bottom-0 w-[3px] bg-[#C99A2E]" />
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.3em] uppercase mb-5">
+            Get in Touch
+          </p>
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-5 leading-tight max-w-2xl">
+            Contact Us
           </h1>
-          <p className="text-xl text-[#82CCDD] max-w-3xl">
+          <p className="text-[#8FA3B8] text-lg max-w-2xl">
             Let's help you elevate your brand, manage perception, and communicate with impact.
           </p>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-16 bg-[#F5F7FA]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12">
-            {/* Contact Information */}
-            <div>
-              <h2 className="text-3xl mb-8 text-[#0A3D62]">Contact Information</h2>
-              
-              <div className="space-y-6 mb-8">
-                <Card className="bg-white">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="h-12 w-12 bg-[#82CCDD] rounded-lg flex items-center justify-center text-[#0A3D62] flex-shrink-0">
-                        <Phone className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-[#0A3D62] mb-2">Phone</h3>
-                        <p className="text-[#0B1B2B]">
-                          <a href="tel:+2348146035283" className="hover:text-[#3C6382] transition-colors">
-                            08146035283
-                          </a>
-                        </p>
-                        <p className="text-[#0B1B2B]">
-                          <a href="tel:+2348060193402" className="hover:text-[#3C6382] transition-colors">
-                            08060193402
-                          </a>
-                        </p>
-                        <p className="text-sm text-[#3C6382]">Monday - Friday, 9:00 AM - 5:00 PM</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+      {/* Contact section */}
+      <section className="py-20 md:py-28">
+        <div className="max-w-7xl mx-auto px-6 lg:px-8">
+          <div className="grid lg:grid-cols-5 gap-12 lg:gap-16">
 
-                <Card className="bg-white">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="h-12 w-12 bg-[#82CCDD] rounded-lg flex items-center justify-center text-[#0A3D62] flex-shrink-0">
-                        <Mail className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-[#0A3D62] mb-2">Email Us</h3>
-                        <p className="text-[#0B1B2B]">
-                          <a href="mailto:leadstrategist@veritaseagles.org" className="hover:text-[#3C6382] transition-colors">
-                            leadstrategist@veritaseagles.org
-                          </a>
-                        </p>
-                        <p className="text-[#0B1B2B]">
-                          <a href="mailto:arin@veritaseagles.org" className="hover:text-[#3C6382] transition-colors">
-                            arin@veritaseagles.org
-                          </a>
-                        </p>
-                        <p className="text-sm text-[#3C6382]">We'll respond within 24 hours</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-white">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="h-12 w-12 bg-[#82CCDD] rounded-lg flex items-center justify-center text-[#0A3D62] flex-shrink-0">
-                        <MapPin className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-[#0A3D62] mb-2">Office Address</h3>
-                        <p className="text-[#0B1B2B]">40 Majekodunmi Street, Off Allen,</p>
-                        <p className="text-[#0B1B2B]">Ikeja, Lagos State</p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                <Card className="bg-white">
-                  <CardContent className="p-6">
-                    <div className="flex items-start gap-4">
-                      <div className="h-12 w-12 bg-[#82CCDD] rounded-lg flex items-center justify-center text-[#0A3D62] flex-shrink-0">
-                        <Clock className="h-6 w-6" />
-                      </div>
-                      <div>
-                        <h3 className="text-[#0A3D62] mb-2">Emergency Contact</h3>
-                        <p className="text-[#0B1B2B]">24/7 crisis response for urgent matters</p>
-                        <p className="text-[#0B1B2B]">
-                          <a href="tel:+2348146035283" className="hover:text-[#3C6382] transition-colors">
-                            08146035283
-                          </a>
-                        </p>
-                      </div>
-                    </div>
-                  </CardContent>
-                </Card>
+            {/* Contact information */}
+            <div className="lg:col-span-2 space-y-8">
+              <div>
+                <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.25em] uppercase mb-4">
+                  Reach Us
+                </p>
+                <h2 className="text-2xl md:text-3xl text-[#0B2A4A] font-bold mb-6">
+                  Contact Information
+                </h2>
               </div>
 
-              {/* Company Details */}
-              <Card className="bg-white mb-6">
-                <CardHeader>
-                  <CardTitle className="text-[#0A3D62]">Company Details</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-2">
-                    <p><strong>Registered Name:</strong> Veritas-Eagles Communication & Services Ltd</p>
-                    <p><strong>Registration Number:</strong> RC 8083874</p>
-                    <p><strong>Tax ID:</strong> TIN 32481332-0001</p>
+              <div className="space-y-6">
+                {[
+                  {
+                    icon: <Phone className="h-4 w-4" />,
+                    label: "Phone",
+                    lines: [
+                      <a key="1" href="tel:+2348146035283" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors">08146035283</a>,
+                      <a key="2" href="tel:+2348060193402" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors">08060193402</a>,
+                      <span key="3" className="block text-[#5A6B7A] text-xs mt-1">Monday – Friday, 9:00 AM – 5:00 PM</span>,
+                    ],
+                  },
+                  {
+                    icon: <Mail className="h-4 w-4" />,
+                    label: "Email",
+                    lines: [
+                      <a key="1" href="mailto:leadstrategist@veritaseagles.org" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors break-all">leadstrategist@veritaseagles.org</a>,
+                      <a key="2" href="mailto:arin@veritaseagles.org" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors">arin@veritaseagles.org</a>,
+                      <span key="3" className="block text-[#5A6B7A] text-xs mt-1">We respond within 24 hours</span>,
+                    ],
+                  },
+                  {
+                    icon: <MapPin className="h-4 w-4" />,
+                    label: "Office",
+                    lines: [
+                      <span key="1" className="block text-[#4A5568]">40 Majekodunmi Street, Off Allen,</span>,
+                      <span key="2" className="block text-[#4A5568]">Ikeja, Lagos State, Nigeria</span>,
+                    ],
+                  },
+                  {
+                    icon: <Clock className="h-4 w-4" />,
+                    label: "Emergency Contact",
+                    lines: [
+                      <span key="1" className="block text-[#4A5568]">24/7 crisis response available</span>,
+                      <a key="2" href="tel:+2348146035283" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors font-semibold">08146035283</a>,
+                    ],
+                  },
+                ].map((item) => (
+                  <div key={item.label} className="flex items-start gap-4">
+                    <div className="w-9 h-9 bg-[#0B2A4A] flex items-center justify-center text-[#C99A2E] flex-shrink-0 rounded-sm">
+                      {item.icon}
+                    </div>
+                    <div>
+                      <p className="text-[#0B2A4A] font-semibold text-sm mb-1">{item.label}</p>
+                      <div className="text-sm">{item.lines}</div>
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
+                ))}
+              </div>
 
-              {/* Social Media */}
+              {/* Company details */}
+              <div className="bg-white border border-[#EDE9E0] p-6">
+                <h3 className="text-[#0B2A4A] font-bold text-sm mb-4">Company Details</h3>
+                <div className="space-y-1.5 text-sm text-[#4A5568]">
+                  <p><span className="text-[#0B2A4A] font-semibold">Name:</span> Veritas-Eagles Communication & Services Ltd</p>
+                  <p><span className="text-[#0B2A4A] font-semibold">RC Number:</span> 8083874</p>
+                  <p><span className="text-[#0B2A4A] font-semibold">Tax ID:</span> TIN 32481332-0001</p>
+                </div>
+              </div>
+
+              {/* Social links */}
               <div>
-                <h3 className="text-[#0A3D62] mb-4">Connect With Us</h3>
-                <div className="flex gap-4">
-                  <a 
-                    href="https://x.com/vecs_pr"
-                    target="_blank"
-                    rel="noopener noreferrer" 
-                    className="h-12 w-12 bg-[#0A3D62] rounded-lg flex items-center justify-center text-white hover:bg-[#3C6382] transition-colors"
-                    aria-label="X (Twitter)"
-                  >
-                    <XIcon className="h-5 w-5" />
-                  </a>
-                  <a 
-                    href="https://www.instagram.com/vecs_pr"
-                    target="_blank"
-                    rel="noopener noreferrer" 
-                    className="h-12 w-12 bg-[#0A3D62] rounded-lg flex items-center justify-center text-white hover:bg-[#3C6382] transition-colors"
-                    aria-label="Instagram"
-                  >
-                    <Instagram className="h-6 w-6" />
-                  </a>
-                  <a 
-                    href="https://www.linkedin.com/company/veritas-eagles-communication/"
-                    target="_blank"
-                    rel="noopener noreferrer" 
-                    className="h-12 w-12 bg-[#0A3D62] rounded-lg flex items-center justify-center text-white hover:bg-[#3C6382] transition-colors"
-                    aria-label="LinkedIn"
-                  >
-                    <Linkedin className="h-6 w-6" />
-                  </a>
-                  <a 
-                    href="https://www.facebook.com/share/1ANZivwu78/"
-                    target="_blank"
-                    rel="noopener noreferrer" 
-                    className="h-12 w-12 bg-[#0A3D62] rounded-lg flex items-center justify-center text-white hover:bg-[#3C6382] transition-colors"
-                    aria-label="Facebook"
-                  >
-                    <Facebook className="h-6 w-6" />
-                  </a>
+                <h3 className="text-[#0B2A4A] font-bold text-sm mb-4">Connect With Us</h3>
+                <div className="flex gap-3">
+                  {[
+                    { href: "https://x.com/vecs_pr", label: "X", icon: <XIcon className="h-4 w-4" /> },
+                    { href: "https://www.instagram.com/vecs_pr", label: "Instagram", icon: <Instagram className="h-4 w-4" /> },
+                    { href: "https://www.linkedin.com/company/veritas-eagles-communication/", label: "LinkedIn", icon: <Linkedin className="h-4 w-4" /> },
+                    { href: "https://www.facebook.com/share/1ANZivwu78/", label: "Facebook", icon: <Facebook className="h-4 w-4" /> },
+                  ].map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label}
+                      className="w-10 h-10 bg-[#0B2A4A] flex items-center justify-center text-[#E8D5A0] rounded-sm hover:bg-[#C99A2E] hover:text-[#071828] transition-all duration-200"
+                    >
+                      {s.icon}
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
 
-            {/* Contact Form - Web3Forms Implementation */}
-            <div>
-              <Card className="bg-white">
-                <CardHeader>
-                  <CardTitle className="text-[#0A3D62]">Send Us a Message</CardTitle>
-                  <CardDescription>
-                    Fill out the form below and we'll get back to you within 24 hours
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  {submitted ? (
-                    <div className="bg-[#82CCDD]/20 border border-[#82CCDD] rounded-lg p-8 text-center">
-                      <div className="h-16 w-16 bg-[#82CCDD] rounded-full flex items-center justify-center text-[#0A3D62] mx-auto mb-4">
-                        <Send className="h-8 w-8" />
-                      </div>
-                      <h3 className="text-2xl text-[#0A3D62] mb-2">Message Sent!</h3>
-                      <p className="text-[#0B1B2B] mb-4">
-                        Thank you for reaching out. We'll get back to you shortly at <strong>{formData.email}</strong>
-                      </p>
-                      <p className="text-sm text-[#3C6382]">
-                        Expected response time: Within 24 hours
-                      </p>
+            {/* Enquiry form */}
+            <div className="lg:col-span-3">
+              <div className="bg-white border border-[#EDE9E0] p-8 md:p-10">
+                <div className="mb-8">
+                  <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.25em] uppercase mb-2">
+                    Send a Message
+                  </p>
+                  <h2 className="text-2xl text-[#0B2A4A] font-bold">Structured Enquiry Form</h2>
+                  <p className="text-[#5A6B7A] text-sm mt-2">
+                    Tell us about your industry and communication needs so we can respond with precision.
+                  </p>
+                </div>
+
+                {submitted ? (
+                  <div className="text-center py-16">
+                    <div className="w-16 h-16 bg-[#0B2A4A] rounded-sm flex items-center justify-center text-[#C99A2E] mx-auto mb-5">
+                      <Send className="h-7 w-7" />
                     </div>
-                  ) : (
-                    <form onSubmit={handleSubmit} className="space-y-6">
+                    <h3 className="text-2xl text-[#0B2A4A] font-bold mb-2">Message Sent</h3>
+                    <p className="text-[#5A6B7A] mb-1">
+                      Thank you for reaching out. We'll respond within 24 hours.
+                    </p>
+                    <p className="text-sm text-[#5A6B7A]">
+                      Reply to: <strong>{formData.email}</strong>
+                    </p>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} className="space-y-5">
+                    <div className="grid sm:grid-cols-2 gap-5">
                       <div>
-                        <Label htmlFor="name" className="text-[#0A3D62]">Full Name *</Label>
-                        <Input
-                          id="name"
+                        <label className="block text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-2">
+                          Full Name *
+                        </label>
+                        <input
+                          type="text"
                           name="name"
                           value={formData.name}
                           onChange={handleChange}
                           required
-                          className="mt-2 border-[#82CCDD]/50 focus:border-[#0A3D62]"
-                          placeholder="Enter your full name"
+                          className="w-full border border-[#EDE9E0] px-4 py-3 text-sm text-[#0D1B2A] bg-[#F8F6F1] focus:outline-none focus:border-[#C99A2E] transition-colors"
+                          placeholder="Your full name"
                         />
                       </div>
-
                       <div>
-                        <Label htmlFor="organization" className="text-[#0A3D62]">Organization</Label>
-                        <Input
-                          id="organization"
+                        <label className="block text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-2">
+                          Organisation
+                        </label>
+                        <input
+                          type="text"
                           name="organization"
                           value={formData.organization}
                           onChange={handleChange}
-                          className="mt-2 border-[#82CCDD]/50 focus:border-[#0A3D62]"
-                          placeholder="Your company or organization (optional)"
+                          className="w-full border border-[#EDE9E0] px-4 py-3 text-sm text-[#0D1B2A] bg-[#F8F6F1] focus:outline-none focus:border-[#C99A2E] transition-colors"
+                          placeholder="Your organisation"
                         />
                       </div>
+                    </div>
 
+                    <div className="grid sm:grid-cols-2 gap-5">
                       <div>
-                        <Label htmlFor="email" className="text-[#0A3D62]">Email Address *</Label>
-                        <Input
-                          id="email"
-                          name="email"
+                        <label className="block text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-2">
+                          Industry / Sector
+                        </label>
+                        <select
+                          name="industry"
+                          value={formData.industry}
+                          onChange={handleChange}
+                          className="w-full border border-[#EDE9E0] px-4 py-3 text-sm text-[#0D1B2A] bg-[#F8F6F1] focus:outline-none focus:border-[#C99A2E] transition-colors"
+                        >
+                          <option value="">Select your sector</option>
+                          {industries.map((ind) => (
+                            <option key={ind} value={ind}>{ind}</option>
+                          ))}
+                        </select>
+                      </div>
+                      <div>
+                        <label className="block text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-2">
+                          Engagement Type
+                        </label>
+                        <select
+                          name="engagementType"
+                          value={formData.engagementType}
+                          onChange={handleChange}
+                          className="w-full border border-[#EDE9E0] px-4 py-3 text-sm text-[#0D1B2A] bg-[#F8F6F1] focus:outline-none focus:border-[#C99A2E] transition-colors"
+                        >
+                          <option value="">Select service area</option>
+                          {engagementTypes.map((et) => (
+                            <option key={et} value={et}>{et}</option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="grid sm:grid-cols-2 gap-5">
+                      <div>
+                        <label className="block text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-2">
+                          Email Address *
+                        </label>
+                        <input
                           type="email"
+                          name="email"
                           value={formData.email}
                           onChange={handleChange}
                           required
-                          className="mt-2 border-[#82CCDD]/50 focus:border-[#0A3D62]"
+                          className="w-full border border-[#EDE9E0] px-4 py-3 text-sm text-[#0D1B2A] bg-[#F8F6F1] focus:outline-none focus:border-[#C99A2E] transition-colors"
                           placeholder="your@email.com"
                         />
                       </div>
-
                       <div>
-                        <Label htmlFor="phone" className="text-[#0A3D62]">Phone Number</Label>
-                        <Input
-                          id="phone"
-                          name="phone"
+                        <label className="block text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-2">
+                          Phone Number
+                        </label>
+                        <input
                           type="tel"
+                          name="phone"
                           value={formData.phone}
                           onChange={handleChange}
-                          className="mt-2 border-[#82CCDD]/50 focus:border-[#0A3D62]"
-                          placeholder="+234 XXX XXX XXXX (optional)"
+                          className="w-full border border-[#EDE9E0] px-4 py-3 text-sm text-[#0D1B2A] bg-[#F8F6F1] focus:outline-none focus:border-[#C99A2E] transition-colors"
+                          placeholder="+234 XXX XXX XXXX"
                         />
                       </div>
+                    </div>
 
-                      <div>
-                        <Label htmlFor="message" className="text-[#0A3D62]">Message *</Label>
-                        <Textarea
-                          id="message"
-                          name="message"
-                          value={formData.message}
-                          onChange={handleChange}
-                          required
-                          className="mt-2 min-h-[150px] border-[#82CCDD]/50 focus:border-[#0A3D62]"
-                          placeholder="Tell us about your communication needs..."
-                        />
-                      </div>
+                    <div>
+                      <label className="block text-[#0B2A4A] font-semibold text-xs uppercase tracking-wide mb-2">
+                        Your Message *
+                      </label>
+                      <textarea
+                        name="message"
+                        value={formData.message}
+                        onChange={handleChange}
+                        required
+                        rows={5}
+                        className="w-full border border-[#EDE9E0] px-4 py-3 text-sm text-[#0D1B2A] bg-[#F8F6F1] focus:outline-none focus:border-[#C99A2E] transition-colors resize-none"
+                        placeholder="Describe your communication needs..."
+                      />
+                    </div>
 
-                      <Button 
-                        type="submit" 
-                        className="w-full bg-[#0A3D62] hover:bg-[#3C6382] text-lg py-6"
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? (
-                          <>
-                            <span className="animate-pulse">Sending...</span>
-                          </>
-                        ) : (
-                          <>
-                            Send Message
-                            <Send className="ml-2 h-5 w-5" />
-                          </>
-                        )}
-                      </Button>
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full inline-flex items-center justify-center gap-2 py-4 bg-[#0B2A4A] text-[#E8D5A0] font-semibold text-sm tracking-wide hover:bg-[#C99A2E] hover:text-[#071828] transition-all duration-200 disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      {isSubmitting ? (
+                        <span className="animate-pulse">Sending…</span>
+                      ) : (
+                        <>
+                          Send Message
+                          <ArrowRight className="h-4 w-4" />
+                        </>
+                      )}
+                    </button>
 
-                      <p className="text-xs text-center text-[#3C6382] mt-4">
-                        By submitting this form, you agree to be contacted by Veritas-Eagles Communication & Services Ltd regarding your inquiry.
-                      </p>
-                    </form>
-                  )}
-                </CardContent>
-              </Card>
+                    <p className="text-xs text-center text-[#5A6B7A]">
+                      By submitting, you agree to be contacted regarding your enquiry.
+                    </p>
+                  </form>
+                )}
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-16 bg-gradient-to-r from-[#0A3D62] to-[#3C6382] text-white">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl lg:text-4xl mb-6">
+      {/* Closing CTA */}
+      <section className="py-20 bg-[#071828]">
+        <div className="max-w-3xl mx-auto px-6 lg:px-8 text-center">
+          <h2 className="text-3xl md:text-4xl text-white font-bold mb-5">
             Ready to Partner With Us?
           </h2>
-          <p className="text-xl mb-8 text-[#82CCDD]">
+          <p className="text-[#8FA3B8] text-lg mb-4">
             Let's work together to shape your story and grow trust with your audiences.
           </p>
-          <p className="text-lg">
+          <p className="text-[#5A6B7A] text-sm">
             Contact us today to schedule a meeting and receive a tailored proposal.
           </p>
         </div>
