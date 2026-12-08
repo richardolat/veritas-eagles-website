@@ -40,16 +40,22 @@ export default async function handler(req, res) {
       const slug = link.split("/p/")[1]?.split(/[?#/]/)[0] || link;
       const enclosure = item.match(/<enclosure[^>]*url="([^"]+)"/i);
       const content = pick(item, "content:encoded");
+      const text = toText(content);
+      let excerpt = decode(pick(item, "description"));
+      if (!excerpt || /^by\s/i.test(excerpt) || excerpt.length < 40) {
+        const body = text.split("\n\n").map((t) => t.trim()).filter((t) => t.length > 60 && !/^by\s/i.test(t));
+        excerpt = (body[0] || "").slice(0, 220).replace(/\s+\S*$/, "") + (body[0] && body[0].length > 220 ? "..." : "");
+      }
       const firstImg = content.match(/<img[^>]*src="([^"]+)"/i);
       return {
         id: `substack-${slug}`,
         title: decode(pick(item, "title")),
-        excerpt: decode(pick(item, "description")),
+        excerpt,
         link,
         imageUrl: enclosure ? enclosure[1] : firstImg ? firstImg[1] : "",
         author: decode(pick(item, "dc:creator")) || "Richard Olatunde",
         createdAt: new Date(pick(item, "pubDate")).toISOString(),
-        content: toText(content),
+        content: text,
       };
     });
     res.setHeader("Cache-Control", "s-maxage=1800, stale-while-revalidate=86400");
