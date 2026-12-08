@@ -287,11 +287,11 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Co-Lead Strategist — Arinola Olumogba */}
+      {/* Head of Strategy and Client Services — Arinola Olumogba */}
       <section className="py-20 md:py-28 bg-white">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.25em] uppercase mb-4">
-            Co-Lead Strategist
+            Head of Strategy and Client Services
           </p>
           <h2 className="text-3xl md:text-4xl text-[#0B2A4A] mb-3 leading-tight">
             Arinola Olumogba
@@ -299,7 +299,7 @@ export function AboutPage() {
           <div className="w-10 h-[2px] bg-[#C99A2E] mb-12" />
 
           <div className="bg-[#F8F6F1] border border-[#EDE9E0] p-8 md:p-12">
-            <div className="grid md:grid-cols-3 gap-10">
+            <div className="grid md:grid-cols-3 gap-10 items-center">
               <div className="md:col-span-1">
                 <img
                   src={coLeaderPhoto}
@@ -311,60 +311,11 @@ export function AboutPage() {
               </div>
               <div className="md:col-span-2">
                 <h3 className="text-2xl text-[#0B2A4A] font-bold mb-1">Arinola Olumogba</h3>
-                <p className="text-[#C99A2E] text-sm font-semibold tracking-wide mb-2">Co-Lead Strategist</p>
+                <p className="text-[#C99A2E] text-sm font-semibold tracking-wide mb-2">Head of Strategy and Client Services</p>
                 <p className="text-[#5A6B7A] text-sm mb-6">B.Sc Mass Communication · NIPR</p>
-
-                <p className="text-[#4A5568] leading-relaxed mb-6">
-                  Arinola Olumogba is a process-driven Business Analyst and Associate Manager with over 8 years of experience in providing advisory services, conducting business analysis, ensuring compliance, and driving overall performance management within the telecommunications industry. She brings analytical depth, strategic stakeholder engagement, and operational excellence to every client engagement at Veritas-Eagles.
+                <p className="text-[#4A5568] leading-relaxed">
+                  Arinola leads strategy and client relationships at Veritas-Eagles. She has more than eight years in business analysis, advisory work and stakeholder management, mostly in telecommunications, where she helped a startup secure its operating licence and ran its branding and investor relations. She turns every brief into a clear plan and keeps clients informed at each stage.
                 </p>
-
-                <h4 className="text-[#0B2A4A] font-bold text-sm uppercase tracking-wider mb-4">Career Highlights</h4>
-                <ul className="space-y-3 mb-6">
-                  {[
-                    { title: "Business Analyst", org: "High Impact Careers, UK (April 2023 – Present)", body: "Led project workshops for the HIC LMS Payment and On-boarding project — requirements elicitation, process mapping (As-Is and To-Be), user stories, risk identification, and stakeholder management." },
-                    { title: "Associate Manager", org: "NextGen Telecomms Limited (Dec 2020 – Mar 2023)", body: "Played a key role in obtaining the telecom operating license; led branding and marketing initiatives, investor relations, staff training, and government-management communications." },
-                    { title: "Business Development Manager", org: "NextGen Telecomms Limited (Jul 2016 – Dec 2020)", body: "Drove startup growth through investor presentations, pricing strategy, vendor negotiations, and strategic partnerships with government representatives." },
-                    { title: "Public Affairs / Administration Officer", org: "Tamda Health Associate Cardio-Renal Centre (Sep 2014 – Jun 2016)", body: "Managed internal and external communications, coordinated administrative operations, and produced comprehensive reports for executive decision-making." },
-                    { title: "Clients Services Manager", org: "Finchglow Travels Ltd (Jan 2013 – Aug 2014)", body: "Managed client relationships, resolved enquiries, and ensured seamless service delivery through cross-functional coordination." },
-                  ].map((item) => (
-                    <li key={item.title} className="flex items-start gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] mt-2 flex-shrink-0" />
-                      <span className="text-[#4A5568] text-sm leading-relaxed">
-                        <strong className="text-[#0D1B2A]">{item.title}</strong>
-                        <span className="text-[#5A6B7A]"> — {item.org}</span>
-                        <br />{item.body}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <h4 className="text-[#0B2A4A] font-bold text-sm uppercase tracking-wider mb-4">Core Competencies</h4>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {[
-                    "Business Analysis", "Business Process Modelling", "Stakeholder Management",
-                    "Risk Management", "Gap Analysis", "Process Improvement",
-                    "Project Management", "Elicitation & Requirements", "Conflict Management",
-                    "Reporting & Documentation",
-                  ].map((c) => (
-                    <span key={c} className="text-[#0B2A4A] text-[11px] font-medium border border-[#EDE9E0] bg-white px-3 py-1 rounded-sm">
-                      {c}
-                    </span>
-                  ))}
-                </div>
-
-                <h4 className="text-[#0B2A4A] font-bold text-sm uppercase tracking-wider mb-3">Education & Professional Qualifications</h4>
-                <ul className="space-y-2">
-                  {[
-                    "B.Sc Mass Communication — Joseph Ayo Babalola University (2011)",
-                    "Member, Nigerian Institute of Public Relations (NIPR)",
-                    "Diploma in view — Harris Philips Academy",
-                  ].map((c) => (
-                    <li key={c} className="flex items-start gap-2.5 text-sm text-[#4A5568]">
-                      <CheckCircle2 className="h-4 w-4 text-[#C99A2E] mt-0.5 flex-shrink-0" />
-                      {c}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>
@@ -387,20 +338,20 @@ export function AboutPage() {
                 At Veritas-Eagles, our strength lies not only in our leadership but in the driven, young talent we cultivate. Our team of creative interns bring fresh perspectives, innovative ideas, and a bold energy that keeps our work relevant and impactful.
               </p>
               <p className="text-[#8FA3B8] leading-relaxed">
-                Guided by Co-Lead Strategist Arinola Olumogba, our interns are actively involved in content strategy, media production, research, and client campaigns — gaining hands-on experience while delivering real results.
+                Guided by Arinola Olumogba, our Head of Strategy and Client Services, our interns are actively involved in content strategy, media production, research, and client campaigns — gaining hands-on experience while delivering real results.
               </p>
             </div>
             <div className="relative">
               <img
                 src={teamPhoto}
-                alt="Veritas-Eagles creative interns with Co-Lead Strategist Arinola Olumogba in a strategy session"
+                alt="Veritas-Eagles creative interns with Arinola Olumogba, Head of Strategy and Client Services, in a strategy session"
                 loading="lazy"
                 decoding="async"
                 className="w-full h-auto rounded-sm shadow-2xl"
               />
               <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-[#071828]/80 to-transparent p-6 rounded-b-sm">
                 <p className="text-white text-sm font-medium leading-snug">
-                  Our team of young creative interns with Co-Lead Strategist,{" "}
+                  Our team of young creative interns with Head of Strategy and Client Services,{" "}
                   <span className="text-[#C99A2E]">Arinola Olumogba</span>
                 </p>
               </div>
@@ -409,11 +360,11 @@ export function AboutPage() {
         </div>
       </section>
 
-      {/* Media Relations Officer — Maruf Abdullah */}
+      {/* Head of Media Relations — Maruf Abdullah */}
       <section className="py-20 md:py-28 bg-[#F8F6F1]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
           <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.25em] uppercase mb-4">
-            Media Relations Officer
+            Head of Media Relations
           </p>
           <h2 className="text-3xl md:text-4xl text-[#0B2A4A] mb-3 leading-tight">
             Maruf Abdullah
@@ -421,8 +372,7 @@ export function AboutPage() {
           <div className="w-10 h-[2px] bg-[#C99A2E] mb-12" />
 
           <div className="bg-white border border-[#EDE9E0] p-8 md:p-12">
-            <div className="grid md:grid-cols-3 gap-10">
-
+            <div className="grid md:grid-cols-3 gap-10 items-center">
               <div className="md:col-span-1">
                 <img
                   src={marufPhoto}
@@ -432,47 +382,13 @@ export function AboutPage() {
                   className="w-full h-auto rounded-sm shadow-lg"
                 />
               </div>
-
-              {/* Bio */}
               <div className="md:col-span-2">
                 <h3 className="text-2xl text-[#0B2A4A] font-bold mb-1">Maruf Abdullah</h3>
-                <p className="text-[#C99A2E] text-sm font-semibold tracking-wide mb-2">Media Relations Officer</p>
-                <p className="text-[#5A6B7A] text-sm mb-6">
-                  B.Sc Mass Communication (First Class) · University of the Cordilleras, Philippines · MSc in view — Fountain University
+                <p className="text-[#C99A2E] text-sm font-semibold tracking-wide mb-2">Head of Media Relations</p>
+                <p className="text-[#5A6B7A] text-sm mb-6">B.Sc Mass Communication (First Class)</p>
+                <p className="text-[#4A5568] leading-relaxed">
+                  Maruf runs media relations at Veritas-Eagles. A news writer, photojournalist and videographer, he worked in the Ondo State Government press office as Personal Assistant to the Chief Press Secretary, handling the Governor's social media, news releases and event coverage. He keeps our clients in the news and our newsroom relationships strong.
                 </p>
-
-                <p className="text-[#4A5568] leading-relaxed mb-6">
-                  Maruf Abdullah is a motivated and versatile communications professional with a First Class degree in Mass Communication. His experience spans news writing, photojournalism, videography, and political communications — with a distinguished track record working at the heart of government communications in Ondo State under Richard Olatunde, where he served as Personal Assistant to the Chief Press Secretary to Governor Akeredolu.
-                </p>
-
-                <h4 className="text-[#0B2A4A] font-bold text-sm uppercase tracking-wider mb-4">Career Highlights</h4>
-                <ul className="space-y-3 mb-6">
-                  {[
-                    "Photographer, News Writer and Videographer at OsunreportersTV — producing news content, photography, and video coverage across Osun State.",
-                    "Personal Assistant to the Chief Press Secretary to the late Governor Akeredolu — managed the Governor's social media accounts, news writing, and event documentation, working directly under Richard Olatunde.",
-                    "News Writer and Photojournalist at the Osun State Ministry of Education — producing institutional news and visual content.",
-                    "Lead News Writer and Photojournalist on a gubernatorial campaign in Osun State — managed full media documentation throughout the campaign.",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#C99A2E] mt-2 flex-shrink-0" />
-                      <span className="text-[#4A5568] text-sm leading-relaxed">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <h4 className="text-[#0B2A4A] font-bold text-sm uppercase tracking-wider mb-3">Education & Qualifications</h4>
-                <ul className="space-y-2">
-                  {[
-                    "B.Sc Mass Communication (First Class) — University of the Cordilleras, Baguio City, Philippines (2015–2018)",
-                    "MSc Mass Communication (in view) — Fountain University, Osogbo, Osun State",
-                    "WASC — Ibikunle Lawal College, Ile-Ife, Osun State",
-                  ].map((c) => (
-                    <li key={c} className="flex items-start gap-2.5 text-sm text-[#4A5568]">
-                      <CheckCircle2 className="h-4 w-4 text-[#C99A2E] mt-0.5 flex-shrink-0" />
-                      {c}
-                    </li>
-                  ))}
-                </ul>
               </div>
             </div>
           </div>
