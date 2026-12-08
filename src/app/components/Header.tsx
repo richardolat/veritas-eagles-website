@@ -41,11 +41,11 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                 <span>08146035283</span>
               </a>
               <a
-                href="mailto:leadstrategist@veritaseagles.org"
+                href="mailto:info@veritaseagles.org"
                 className="flex items-center gap-1.5 text-[#E8D5A0]/80 hover:text-[#C99A2E] transition-colors"
               >
                 <Mail className="w-3 h-3" />
-                <span>leadstrategist@veritaseagles.org</span>
+                <span>info@veritaseagles.org</span>
               </a>
             </div>
             <div className="flex items-center gap-4 text-[#E8D5A0]/40 text-[11px] tracking-widest uppercase">
@@ -163,8 +163,8 @@ export function Header({ currentPage, onNavigate }: HeaderProps) {
                 <a href="tel:+2348146035283" className="flex items-center gap-2">
                   <Phone className="w-3.5 h-3.5" /> 08146035283
                 </a>
-                <a href="mailto:leadstrategist@veritaseagles.org" className="flex items-center gap-2">
-                  <Mail className="w-3.5 h-3.5" /> leadstrategist@veritaseagles.org
+                <a href="mailto:info@veritaseagles.org" className="flex items-center gap-2">
+                  <Mail className="w-3.5 h-3.5" /> info@veritaseagles.org
                 </a>
               </div>
             </div>

@@ -81,11 +81,11 @@ ${formData.message}
           setSubmitted(false);
         }, 6000);
       } else {
-        toast.error("Failed to send. Please email leadstrategist@veritaseagles.org directly.");
+        toast.error("Failed to send. Please email info@veritaseagles.org directly.");
       }
     } catch (error) {
       console.error("Form submission error:", error);
-      toast.error("Failed to send. Please email leadstrategist@veritaseagles.org directly.");
+      toast.error("Failed to send. Please email info@veritaseagles.org directly.");
     } finally {
       setIsSubmitting(false);
     }
@@ -147,6 +147,7 @@ ${formData.message}
                     icon: <Mail className="h-4 w-4" />,
                     label: "Email",
                     lines: [
+                      <a key="0" href="mailto:info@veritaseagles.org" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors break-all">info@veritaseagles.org</a>,
                       <a key="1" href="mailto:leadstrategist@veritaseagles.org" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors break-all">leadstrategist@veritaseagles.org</a>,
                       <a key="2" href="mailto:arin@veritaseagles.org" className="block text-[#4A5568] hover:text-[#C99A2E] transition-colors">arin@veritaseagles.org</a>,
                       <span key="3" className="block text-[#5A6B7A] text-xs mt-1">We respond within 24 hours</span>,

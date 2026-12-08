@@ -136,6 +136,9 @@ export function Footer({ onNavigate }: FooterProps) {
               <div className="flex items-start gap-3">
                 <Mail className="h-4 w-4 text-[#C99A2E] mt-0.5 flex-shrink-0" />
                 <div>
+                  <a href="mailto:info@veritaseagles.org" className="text-[#8FA3B8] hover:text-[#C99A2E] transition-colors block break-all">
+                    info@veritaseagles.org
+                  </a>
                   <a href="mailto:leadstrategist@veritaseagles.org" className="text-[#8FA3B8] hover:text-[#C99A2E] transition-colors block break-all">
                     leadstrategist@veritaseagles.org
                   </a>
