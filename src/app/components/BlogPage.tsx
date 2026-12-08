@@ -7,9 +7,11 @@ import { BlogPostView } from "./BlogPostView";
 import { seedBlogPosts } from "../utils/seedBlogPosts";
 import { projectId, publicAnonKey } from "../utils/supabase/info";
 import nafaTeamImage from "../../imports/NAFA_22.jpg";
+import substackFallback from "../../imports/for_the_portfolio.jpeg";
 
 const CATEGORIES = [
   "All",
+  "From Substack",
   "Media Relations",
   "Digital & Social Media",
   "Political Communications",
@@ -31,6 +33,7 @@ interface BlogPost {
   author: string;
   createdAt: string;
   status: string;
+  link?: string;
 }
 
 interface BlogPageProps {
@@ -46,26 +49,24 @@ export function BlogPage({ initialPostId, onPostSelect }: BlogPageProps = {}) {
   const [loadingPosts, setLoadingPosts] = useState(true);
   const [newsletterEmail, setNewsletterEmail] = useState("");
   const [newsletterMessage, setNewsletterMessage] = useState("");
-  const [substackPosts, setSubstackPosts] = useState<Array<{ title: string; link: string; date: string }>>([]);
+  const [substackPosts, setSubstackPosts] = useState<BlogPost[]>([]);
 
-  // Fetch latest Substack posts from RSS feed on every page load
+  // Latest Substack posts, served by our own /api/substack function (refreshes every 30 minutes)
   useEffect(() => {
-    const FEED = "https://richardolatunde1.substack.com/feed";
-    const PROXY = `https://api.allorigins.win/get?url=${encodeURIComponent(FEED)}`;
-    fetch(PROXY)
+    fetch("/api/substack")
       .then((r) => r.json())
       .then((data) => {
-        const doc = new DOMParser().parseFromString(data.contents, "text/xml");
-        const items = Array.from(doc.querySelectorAll("item")).slice(0, 6);
+        if (!data.success) return;
         setSubstackPosts(
-          items.map((el) => ({
-            title: el.querySelector("title")?.textContent?.trim() || "",
-            link: el.querySelector("link")?.textContent?.trim() || "",
-            date: el.querySelector("pubDate")?.textContent?.trim() || "",
+          (data.posts || []).map((p: any) => ({
+            ...p,
+            imageUrl: p.imageUrl || substackFallback,
+            category: "From Substack",
+            status: "published",
           }))
         );
       })
-      .catch(() => {}); // silently fall back to embed
+      .catch(() => {});
   }, []);
 
   const API = `https://${projectId}.supabase.co/functions/v1/make-server-fcf30b1c`;
@@ -117,7 +118,11 @@ export function BlogPage({ initialPostId, onPostSelect }: BlogPageProps = {}) {
     };
   };
 
-  const filteredPosts = blogPosts.filter((post) => {
+  const allPosts = [...substackPosts, ...blogPosts].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+  );
+
+  const filteredPosts = allPosts.filter((post) => {
     const matchesCategory = selectedCategory === "All" || post.category === selectedCategory;
     const matchesSearch =
       !searchQuery ||
@@ -143,6 +148,11 @@ export function BlogPage({ initialPostId, onPostSelect }: BlogPageProps = {}) {
   };
 
   const openPost = (id: string) => {
+    const external = substackPosts.find((p) => p.id === id);
+    if (external?.link) {
+      window.open(external.link, "_blank", "noopener,noreferrer");
+      return;
+    }
     setSelectedPostId(id);
     onPostSelect?.(id);
   };
@@ -392,51 +402,22 @@ export function BlogPage({ initialPostId, onPostSelect }: BlogPageProps = {}) {
               {/* Disclaimer */}
               <div className="px-5 py-4 bg-[#FFF9EE] border-b border-[#EDE9E0]">
                 <p className="text-[#5A6B7A] text-[11px] leading-relaxed">
-                  The essays below are <strong className="text-[#0B2A4A]">Richard Olatunde's personal voice</strong> — individual commentary and reflection, published independently from VECS's institutional editorial content above.
+                  Richard's Substack essays appear in the article list as soon as they are published. Subscribe to get them by email.
                 </p>
               </div>
 
-              {/* Latest posts — live from RSS, refreshed every page load */}
-              {substackPosts.length > 0 ? (
-                <ul className="divide-y divide-[#EDE9E0]">
-                  {substackPosts.map((post, i) => (
-                    <li key={i}>
-                      <a
-                        href={post.link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-start gap-3 px-5 py-4 hover:bg-[#FFF9EE] transition-colors group"
-                      >
-                        <Rss className="w-3.5 h-3.5 text-[#C99A2E] mt-0.5 flex-shrink-0" />
-                        <div className="min-w-0">
-                          <p className="text-[#0B2A4A] text-[13px] font-semibold leading-snug group-hover:text-[#C99A2E] transition-colors line-clamp-2">
-                            {post.title}
-                          </p>
-                          {post.date && (
-                            <p className="text-[#9AA8B4] text-[10px] mt-1">
-                              {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })}
-                            </p>
-                          )}
-                        </div>
-                        <ExternalLink className="w-3 h-3 text-[#C99A2E] opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0 mt-0.5" />
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                /* Fallback: subscribe embed when RSS hasn't loaded */
-                <div className="bg-white">
-                  <iframe
-                    src="https://richardolatunde1.substack.com/embed"
-                    width="100%"
-                    height="240"
-                    style={{ border: "none", background: "white", display: "block", maxWidth: "100%" }}
-                    frameBorder={0}
-                    scrolling="no"
-                    title="Richard Olatunde — Personal Writing on Substack"
-                  />
-                </div>
-              )}
+              {/* Subscribe */}
+              <div className="bg-white">
+                <iframe
+                  src="https://richardolatunde1.substack.com/embed"
+                  width="100%"
+                  height="240"
+                  style={{ border: "none", background: "white", display: "block", maxWidth: "100%" }}
+                  frameBorder={0}
+                  scrolling="no"
+                  title="Subscribe to Richard Olatunde on Substack"
+                />
+              </div>
 
               {/* Footer link */}
               <div className="px-5 py-3 bg-[#F8F6F1] border-t border-[#EDE9E0]">

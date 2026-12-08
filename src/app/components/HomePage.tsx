@@ -7,6 +7,7 @@ import slide2 from "../../imports/3.3.jpeg";
 import slide3 from "../../imports/2.2.jpeg";
 import slide4 from "../../imports/12.jpeg";
 import slide5 from "../../imports/for_the_portfolio.jpeg";
+import { NafaClientCard, PROJECTS } from "./WorkPage";
 
 interface HomePageProps {
   onNavigate: (page: string) => void;
@@ -220,7 +221,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               </button>
             </div>
 
-            {/* Stat tiles — drawn from documented VECS strategic comms cases */}
+            {/* Highlights from VECS work */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
                 {
@@ -236,8 +237,8 @@ export function HomePage({ onNavigate }: HomePageProps) {
                   sub: "Indigenous HR and payroll software repositioned against foreign brands with a full KPI-tracked campaign",
                 },
                 {
-                  label: "2 Days In. 6 Months On.",
-                  sub: "Public sector training programme for all LGA press secretaries, followed by six months of peer webinars and advisory",
+                  label: "Sports PR for NAFA",
+                  sub: "Media relations, social media and press outreach for Nigerian America Flag Football",
                 },
               ].map((tile, i) => (
                 <div
@@ -300,114 +301,28 @@ export function HomePage({ onNavigate }: HomePageProps) {
         </div>
       </section>
 
-      {/* ── CASE STUDY HIGHLIGHTS ── */}
+      {/* ── SELECTED WORK ── */}
       <section className="py-20 md:py-28 bg-[#0B2A4A]">
         <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="mb-14">
+          <div className="mb-12">
             <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.25em] uppercase mb-4">
               Selected Work
             </p>
             <h2 className="text-3xl md:text-4xl text-white leading-tight">
-              Results That Speak
+              Clients and Projects
             </h2>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Case 1: Infinite Impact — Corporate Brand Campaign */}
-            <div className="bg-[#071828] border border-[#C99A2E]/20 p-8 md:p-10">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.2em] uppercase px-3 py-1 border border-[#C99A2E]/40 rounded-sm">
-                  Corporate Brand Campaign
-                </span>
-                <span className="text-[#5A7A96] text-xs">90-day phased rollout</span>
-              </div>
-              <h3 className="text-white text-xl md:text-2xl font-bold mb-2 leading-snug">
-                "Infinite Impact" — Facility Management Firm
-              </h3>
-              <p className="text-[#5A7A96] text-sm mb-6">Client name withheld — NDA</p>
+          <NafaClientCard dark />
 
-              <div>
-                <p className="text-[#8FA3B8] text-[10px] uppercase tracking-widest mb-2 font-semibold">The Challenge</p>
-                <p className="text-[#C0CDD8] text-sm leading-relaxed mb-5">
-                  A facility management firm needed to stand out in a crowded, loosely regulated sector and become the first call for C-suite buyers across maritime, oil and gas, telecoms, and healthcare.
-                </p>
-                <p className="text-[#8FA3B8] text-[10px] uppercase tracking-widest mb-2 font-semibold">Our Approach</p>
-                <p className="text-[#C0CDD8] text-sm leading-relaxed mb-6">
-                  Built the "Infinite Impact" campaign around an infinity loop visual identity — TV scripting and deployment, billboards, radio and print across three cities, landing page, SEO, conference sponsorships, guerrilla installations, and a CSR youth training activation.
-                </p>
-                <p className="text-[#8FA3B8] text-[10px] uppercase tracking-widest mb-3 font-semibold">What Was Delivered</p>
-                <ul className="space-y-2.5">
-                  {[
-                    "TV, billboard, radio, and print campaign live across three cities simultaneously",
-                    "Landing page, SEO, whitepapers, and LinkedIn polls deployed for inbound lead generation",
-                    "Conference sponsorships and executive presentations in maritime, oil and gas, healthcare",
-                    "Guerrilla installations and urban murals in high-traffic commercial areas",
-                    "CSR youth maintenance training anchored the brand in local communities",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="h-4 w-4 text-[#C99A2E] mt-0.5 flex-shrink-0" />
-                      <span className="text-[#C0CDD8] text-sm leading-snug">{item}</span>
-                    </li>
-                  ))}
-                </ul>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
+            {PROJECTS.map((p) => (
+              <div key={p.title} className="bg-[#071828] border border-[#C99A2E]/20 p-6">
+                <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.2em] uppercase mb-3">{p.category}</p>
+                <h3 className="text-white text-base font-bold mb-2 leading-snug">{p.title}</h3>
+                <p className="text-[#C0CDD8] text-sm leading-relaxed">{p.body}</p>
               </div>
-
-              <div className="mt-6 pt-6 border-t border-[#163D5B] flex flex-wrap gap-2">
-                {["Brand Campaign", "TV & Radio", "Digital Strategy", "CSR Activation"].map((tag) => (
-                  <span key={tag} className="text-[#5A7A96] text-[10px] border border-[#C99A2E]/20 px-2 py-1 rounded-sm uppercase tracking-wide">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Case 2: Radio-First Political Campaign */}
-            <div className="bg-[#071828] border border-[#C99A2E]/20 p-8 md:p-10">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.2em] uppercase px-3 py-1 border border-[#C99A2E]/40 rounded-sm">
-                  Political Communications
-                </span>
-                <span className="text-[#5A7A96] text-xs">Full campaign period</span>
-              </div>
-              <h3 className="text-white text-xl md:text-2xl font-bold mb-2 leading-snug">
-                Radio-First Grassroots Re-election Campaign
-              </h3>
-              <p className="text-[#5A7A96] text-sm mb-6">Re-election Campaign · Client name withheld — NDA</p>
-
-              <div>
-                <p className="text-[#8FA3B8] text-[10px] uppercase tracking-widest mb-2 font-semibold">The Challenge</p>
-                <p className="text-[#C0CDD8] text-sm leading-relaxed mb-5">
-                  The campaign needed to reach everyday voters during their daily routines — in communities where radio in local languages carried far more credibility than any national platform.
-                </p>
-                <p className="text-[#8FA3B8] text-[10px] uppercase tracking-widest mb-2 font-semibold">Our Approach</p>
-                <p className="text-[#C0CDD8] text-sm leading-relaxed mb-6">
-                  Radio-first strategy with morning, midday, and evening slots in local languages. Trusted community figures recruited and trained as on-air presenters. Weekly scripted briefing packs with verified achievements and counter-FAQs distributed throughout.
-                </p>
-                <p className="text-[#8FA3B8] text-[10px] uppercase tracking-widest mb-3 font-semibold">What Was Delivered</p>
-                <ul className="space-y-2.5">
-                  {[
-                    "Morning, midday, and evening local language slots secured and programmed throughout the campaign",
-                    "Community voices recruited, trained, and deployed as on-air presenters for grassroots credibility",
-                    "Weekly briefing packs with verified achievements and prepared counter-FAQs delivered consistently",
-                    "Senior officials placed on regional and community stations for direct-to-voter messaging",
-                    "Call-in formats with live fact-checking and counter-narrative protocols deployed",
-                  ].map((item) => (
-                    <li key={item} className="flex items-start gap-2.5">
-                      <CheckCircle2 className="h-4 w-4 text-[#C99A2E] mt-0.5 flex-shrink-0" />
-                      <span className="text-[#C0CDD8] text-sm leading-snug">{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="mt-6 pt-6 border-t border-[#163D5B] flex flex-wrap gap-2">
-                {["Political Communications", "Radio Strategy", "Grassroots Outreach", "Message Management"].map((tag) => (
-                  <span key={tag} className="text-[#5A7A96] text-[10px] border border-[#C99A2E]/20 px-2 py-1 rounded-sm uppercase tracking-wide">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="mt-10 text-center">
@@ -415,7 +330,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
               onClick={() => onNavigate("work")}
               className="inline-flex items-center gap-2 border border-[#C99A2E]/40 text-[#C99A2E] px-8 py-3.5 text-sm font-semibold tracking-wide rounded-sm hover:bg-[#C99A2E] hover:text-[#071828] transition-all duration-200"
             >
-              View All Case Studies
+              See Our Work
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -437,51 +352,6 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 {sector}
               </span>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── FROM THE CASE FILES ── */}
-      <section className="py-20 bg-[#F8F6F1]">
-        <div className="max-w-5xl mx-auto px-6 lg:px-8">
-          <div className="w-10 h-[2px] bg-[#C99A2E] mx-auto mb-4" />
-          <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.3em] uppercase mb-2 text-center">
-            From the Case Files
-          </p>
-          <h2 className="text-[#0B2A4A] font-bold text-2xl md:text-3xl text-center mb-10 leading-tight">
-            Real Work. Documented Outcomes.
-          </h2>
-          <div className="grid md:grid-cols-3 gap-6">
-            <div className="bg-white border border-[#EDE9E0] p-6 hover:border-[#C99A2E] transition-colors">
-              <div className="w-6 h-[2px] bg-[#C99A2E] mb-4" />
-              <p className="text-[#0B2A4A] font-bold text-sm mb-2">"Infinite Impact" — Facility Management</p>
-              <p className="text-[#5A6B7A] text-sm leading-relaxed mb-4">
-                A 90-day brand campaign built around an infinity loop identity — TV, radio, billboards, and print deployed across three cities simultaneously, targeting maritime, oil and gas, telecoms, and healthcare.
-              </p>
-              <p className="text-[#C99A2E] text-[10px] font-semibold tracking-widest uppercase">
-                Corporate Brand Campaign
-              </p>
-            </div>
-            <div className="bg-white border border-[#EDE9E0] p-6 hover:border-[#C99A2E] transition-colors">
-              <div className="w-6 h-[2px] bg-[#C99A2E] mb-4" />
-              <p className="text-[#0B2A4A] font-bold text-sm mb-2">University Enrolment — Six States</p>
-              <p className="text-[#5A6B7A] text-sm leading-relaxed mb-4">
-                A new private university needed a steady enrolment pipeline. Radio partnerships, school visits, influencer outreach, and social content were coordinated across six states to build credibility and drive applications.
-              </p>
-              <p className="text-[#C99A2E] text-[10px] font-semibold tracking-widest uppercase">
-                Education Communications
-              </p>
-            </div>
-            <div className="bg-white border border-[#EDE9E0] p-6 hover:border-[#C99A2E] transition-colors">
-              <div className="w-6 h-[2px] bg-[#C99A2E] mb-4" />
-              <p className="text-[#0B2A4A] font-bold text-sm mb-2">Radio-First Re-election Campaign</p>
-              <p className="text-[#5A6B7A] text-sm leading-relaxed mb-4">
-                Local language radio slots secured across morning, midday, and evening — trusted community voices trained as on-air presenters, weekly scripted briefings distributed, and call-in formats run with live fact-checking throughout.
-              </p>
-              <p className="text-[#C99A2E] text-[10px] font-semibold tracking-widest uppercase">
-                Political Communications
-              </p>
-            </div>
           </div>
         </div>
       </section>

@@ -153,7 +153,7 @@ export default function App() {
       home: "Veritas-Eagles Communications | PR Firm in Lagos, Nigeria",
       about: "About Us - Veritas-Eagles Communication | Richard Olatunde - Lead Strategist",
       services: "Our Services - Veritas-Eagles Communication | PR & Strategic Communications",
-      work: "Our Work & Case Studies - Veritas-Eagles Communication",
+      work: "Our Work - Veritas-Eagles Communication",
       blog: "Insight Hub - Veritas-Eagles Communication",
       contact: "Contact Us - Veritas-Eagles Communication | Lagos PR Firm",
       "admin-login": "Admin Login - Veritas-Eagles Communication",
