@@ -30,12 +30,12 @@ export function NafaClientCard({ dark = false }: { dark?: boolean }) {
         <img src={nafaLogo} alt="NAFA logo" loading="lazy" decoding="async" className="h-36 w-auto" />
       </div>
       <div>
-        <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.2em] uppercase mb-2">Sports PR and Digital Media</p>
+        <p className="text-[#C99A2E] text-[10px] font-semibold tracking-[0.2em] uppercase mb-2">Media Relations</p>
         <h3 className={`${dark ? "text-white" : "text-[#0B2A4A]"} text-xl md:text-2xl font-bold mb-3 leading-snug`}>
           Nigerian America Flag Football (NAFA)
         </h3>
         <p className={`${dark ? "text-[#C0CDD8]" : "text-[#4A5568]"} text-sm leading-relaxed`}>
-          We handle media relations, social media and press outreach for NAFA as it grows flag football in Nigeria.
+          We handle media relations and press outreach for NAFA as it grows flag football in Nigeria.
         </p>
       </div>
     </div>

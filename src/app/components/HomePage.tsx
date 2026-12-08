@@ -238,7 +238,7 @@ export function HomePage({ onNavigate }: HomePageProps) {
                 },
                 {
                   label: "Sports PR for NAFA",
-                  sub: "Media relations, social media and press outreach for Nigerian America Flag Football",
+                  sub: "Media relations and press outreach for Nigerian America Flag Football",
                 },
               ].map((tile, i) => (
                 <div
