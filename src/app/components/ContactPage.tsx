@@ -49,7 +49,7 @@ export function ContactPage() {
           Accept: "application/json",
         },
         body: JSON.stringify({
-          access_key: "a6d0ba5a-7075-4a86-ac0d-118ecaf85da8",
+          access_key: "b3ace16f-b403-48c8-aee4-3845c4cb84db",
           from_name: formData.name,
           email: formData.email,
           subject: `New Enquiry from ${formData.name} — ${formData.engagementType || "General"}`,
@@ -64,7 +64,7 @@ Phone: ${formData.phone}
 Message:
 ${formData.message}
           `,
-          to_email: "leadstrategist@veritaseagles.org",
+          to_email: "info@veritaseagles.org",
         }),
       });
 
