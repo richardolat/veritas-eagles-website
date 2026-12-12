@@ -11,14 +11,14 @@
   ],
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "veritas-eagles-website.vercel.app"
         }
       ],
-      "destination": "https://www.veritaseagles.org/:path*",
+      "destination": "https://www.veritaseagles.org/$1",
       "permanent": true
     }
   ]
