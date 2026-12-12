@@ -8,5 +8,18 @@
       "source": "/((?!api/|assets/|.*\\.[a-z0-9]+$).*)",
       "destination": "/index.html"
     }
+  ],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "veritas-eagles-website.vercel.app"
+        }
+      ],
+      "destination": "https://www.veritaseagles.org/:path*",
+      "permanent": true
+    }
   ]
 }
